@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG quiz bac blanc</title>
+<meta name="claude:search" content="Page de révision par quiz pour une semaine de bac blanc de Bac Pro commerce : E2 technique professionnelle, histoire-géographie sur la guerre froide et la guerre du Golfe. Mode marathon qui change de matière toutes les dix questions. Quiz infinis par séries de dix, mode erreurs, mode mélange, progression par matière et planning jour par jour. Fond bleu nuit, accents jaune et rouge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d45;--bg3:#1a2759;--ink:#eef1fb;--mut:#a9b3d6;--y:#f7e463;--r:#e8452c;--t:#4fc1c6;--line:#24336e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:8px}
+p{margin:.4em 0}
+a{color:var(--y)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:68ch;font-size:17px}
+.tag{display:inline-block;background:var(--r);color:#fff;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;margin-bottom:12px}
+.top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.sub{font:inherit;text-align:left;cursor:pointer;background:var(--bg2);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:14px;min-height:44px}
+.sub b{display:block;font:800 18px "Red Hat Display"}
+.sub span{display:block;font-size:13px;color:var(--mut)}
+.sub i{font-style:normal;display:block;margin-top:6px;font-weight:800;color:var(--y);font-size:14px}
+.sub.on{border-color:var(--y);background:var(--bg3)}
+.sub:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.sub.run{border-color:var(--r)}.sub.run.on{border-color:var(--y)}
+.sub.wide{grid-column:1/-1;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.panel{background:var(--bg2);border-radius:18px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+#qname{font:800 22px "Red Hat Display"}
+#qbest{color:var(--y)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.tr{flex:1 1 200px;height:12px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--y);width:0;transition:width .3s}
+.qz{margin-top:16px}
+.qz p{font-weight:700;margin:0 0 12px;font-size:18px}
+.tagq{font-size:13px;color:var(--t);font-weight:800;margin-bottom:6px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer}
+.opt.good{border-color:#3ecf8e;background:#13402f}
+.opt.bad{border-color:var(--r);background:#4a1a14}
+.expl{display:none;margin-top:10px;font-size:15px;color:var(--mut);background:var(--bg3);border-radius:10px;padding:10px 12px}
+.qz.done .expl{display:block}
+.btn{font:700 16px "Red Hat Text";min-height:44px;padding:10px 18px;border-radius:10px;border:0;cursor:pointer;background:var(--y);color:#0b1433;margin-top:12px}
+.btn.ghost{background:var(--bg3);color:var(--ink)}
+.end{text-align:center}
+.end b{display:block;font:800 32px "Red Hat Display";color:var(--y);margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.day{background:var(--bg2);border-radius:16px;padding:18px;border-top:6px solid var(--t)}
+.day.ex{border-top-color:var(--r)}
+.day h3{font-size:20px;margin-bottom:8px}
+.slot{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.slot b{color:var(--y)}
+.slot.exam b,.slot.exam{color:#ffb3a6}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.why div{background:var(--bg3);border-radius:14px;padding:16px}
+.why b{color:var(--y)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.links a{background:var(--bg3);color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:600;font-size:15px}
+footer{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="in top">
+  <div>
+   <span class="tag">Semaine du bac blanc · 15 au 17 décembre</span>
+   <h1>Jeudi 17 : E2 + histoire-géo, que des quiz</h1>
+   <p class="lead">Lance le Marathon : 10 questions d'une matière, puis ça change de matière, à l'infini. Ou choisis une matière précise. Une question ratée revient jusqu'à ce que tu l'aies juste, et elle part dans « Mes erreurs » pour la revoir plus tard. Lis l'explication à chaque erreur : c'est elle qui fait la fiche.</p>
+   <div class="subs" id="subs"></div>
+  </div>
+  <div class="panel" id="quiz">
+   <div class="qhead"><span id="qname">Quiz</span><span id="qbest"></span></div>
+   <div class="prog"><div class="tr"><div class="fill" id="qfill"></div></div><b id="qnum">0 / 10</b></div>
+   <div class="qz" id="qbox"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--bg2)">
+ <div class="in">
+  <h2>Le planning, quiz par quiz</h2>
+  <p class="lead">Une « série » = 10 questions jusqu'à tout avoir juste, environ 5 minutes. Les créneaux rouges sont les épreuves.</p>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Pourquoi que des quiz, et la règle d'or</h2>
+  <div class="why">
+   <div><b>Ça marche.</b> Se tester fait mieux retenir que relire : chercher la réponse dans sa tête grave l'info. C'est l'effet de test, un des résultats les plus solides en sciences de l'apprentissage.</div>
+   <div><b>Mais lis chaque explication.</b> Le quiz te montre ce que tu ne sais pas. L'explication en dessous, c'est la fiche. Ne clique pas « suivante » sans l'avoir lue.</div>
+   <div><b>Espace les séries.</b> 3 séries le matin + 3 le soir valent mieux que 6 d'affilée. Le mode « Mes erreurs » fait le rattrapage.</div>
+  </div>
+  <div class="links">
+   <a href="https://claude.ai/artifact/TtXjvXMJyg4umhMJCcyiXy">Quiz éco-droit</a>
+   <a href="https://claude.ai/artifact/Sn24p2ZkwbY1QKAiCJuGuH">Fiches E2</a>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">Questions faites à partir de ta fiche E2. Histoire-géo : programme guerre froide et guerre du Golfe de 1990-1991. Ta progression reste sur cet appareil.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=(n,d=2)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d});
+const mk=(t,q,good,bads,e,u="")=>{const g=nf(good)+u;const seen=new Set([g]);const o=[g];for(const b of bads.concat([good*1.1,good*0.9,good+1,good-1])){const s=nf(b)+u;if(o.length<3&&!seen.has(s)&&isFinite(b)&&b>=0){seen.add(s);o.push(s)}}return {t,q,o:sh(o),c:g,e}};
+const QZ=[
+ ["Un carton arrive écrasé. Tu fais :",["Une anomalie au fournisseur","Une réserve sur le bon du transporteur","Rien, tu ranges"],1,"Dommage pendant le transport = réserve, écrite devant le livreur."],
+ ["Stock min 40, stock de sécurité 15. Stock d'alerte ?",["25","55","40"],1,"40 + 15 = 55. Commande à passer dès qu'on descend à 55."],
+ ["SI 200, SF 100, ventes 900. Rotation ?",["6","4,5","9"],0,"Stock moyen (200+100)/2 = 150. 900 / 150 = 6."],
+ ["Rotation de 6 sur une année (360 j). Durée de stockage ?",["6 jours","60 jours","36 jours"],1,"360 / 6 = 60 jours."],
+ ["Un vol à l'étalage non repéré, c'est :",["De la démarque connue","De la surmarque","De la démarque inconnue"],2,"On ne connaît pas l'origine de la perte → démarque inconnue."],
+ ["Démarque 2 000 € TTC, CA 100 000 € TTC. Taux ?",["2 %","0,2 %","20 %"],0,"2 000 / 100 000 × 100 = 2 %."],
+ ["Vendre à 19,99 € au lieu de 20 €, c'est :",["Un prix d'alignement","Un prix magique","De l'écrémage"],1,"Juste sous un seuil psychologique = prix magique."],
+ ["Une marque de luxe fixe un prix très haut :",["Pénétration","Alignement","Écrémage"],2,"Prix haut + image haut de gamme = écrémage."],
+ ["Sur une étiquette prix en rayon, le prix doit être :",["HT","TTC","HT et TTC"],1,"Lisible, en euros, toutes taxes comprises."],
+ ["Où placer les chewing-gums ?",["Zone froide","Zone chaude (caisses)","Niveau casquette"],1,"Achat d'impulsion → zone chaude."],
+ ["Les produits lourds et premier prix vont :",["Au niveau des yeux","Au niveau des mains","Au niveau du sol"],2,"Sol = peu vendeur : lourd, volumineux, premier prix."],
+ ["LS 3 m, 4 niveaux. Linéaire développé ?",["7 m","12 m","0,75 m"],1,"3 × 4 = 12 m."],
+ ["Un produit fait 25 % du CA avec 10 % du linéaire. IS = 2,5. Tu :",["Augmentes son linéaire","Diminues son linéaire","Ne changes rien"],0,"IS > 1 : il rapporte plus que sa place, on lui en donne plus. (Ton PDF dit l'inverse : il se trompe.)"],
+ ["800 visiteurs, 200 tickets. Taux de transformation ?",["4 %","25 %","40 %"],1,"200 / 800 × 100 = 25 %."],
+ ["CA passe de 40 000 € à 46 000 €. Taux d'évolution ?",["+6 %","+15 %","+13 %"],1,"(46 000 − 40 000) / 40 000 × 100 = 15 %."]
+];
+const MORE=[
+ ["Canal long : combien d'intermédiaires ?",["Aucun","Un seul","Plusieurs"],2,"Canal long = grossiste, centrale d'achat, détaillant…"],
+ ["Le cadencier sert à :",["Suivre stock, commandes et réceptions","Calculer la TVA","Fixer le prix de vente"],0,"Cadencier = tableau de suivi des commandes et du stock."],
+ ["Lequel n'est PAS un critère de choix fournisseur ?",["Délais de livraison","Frais de port","Couleur de son logo"],2,"Critères : qualité, capacité, prix, délais de paiement, frais de port, délais de livraison."],
+ ["Une mauvaise référence livrée, c'est :",["Une réserve","Une anomalie","De la démarque"],1,"Erreur du fournisseur = anomalie."],
+ ["Les réserves se notent :",["Devant le livreur, sur le document de transport","Une semaine après","Par mail au client"],0,"Les réserves visent le transporteur : on les écrit en sa présence."],
+ ["PMR veut dire :",["Personnes à mobilité réduite","Prix minimum de revente","Plan de mise en rayon"],0,"Le magasin doit être accessible aux PMR."],
+ ["Qui contrôle la sécurité des produits ?",["L'URSSAF","La DGCCRF","La CNIL"],1,"DGCCRF = concurrence, consommation, répression des fraudes."],
+ ["DUER veut dire :",["Document Unique d'Évaluation des Risques","Droit d'Usage En Rayon","Dossier Unique d'Entrée en Réserve"],0,"Obligatoire pour protéger le personnel."],
+ ["La méthode PEPS, c'est aussi :",["FIFO","LIFO","CUMP"],0,"Premier Entré Premier Sorti = First In First Out."],
+ ["La loi de Pareto dit :",["20 % des références font 80 % du CA","50 % des références font 50 % du CA","80 % des clients achètent 20 % du stock"],0,"Les 20 % à surveiller contre la rupture."],
+ ["L'inventaire est obligatoire :",["Au moins une fois par an","Chaque semaine","Jamais"],0,"À chaque exercice comptable."],
+ ["L'inventaire tournant, c'est :",["Compter une zone ou famille à tour de rôle","Compter à chaque vente","Compter une fois par an"],0,"À chaque entrée et sortie = permanent."],
+ ["Stock réel supérieur au stock théorique :",["Démarque","Surmarque","Rupture"],1,"Il y a plus que prévu = surmarque."],
+ ["Un pot cassé par un employé, c'est :",["Démarque connue","Démarque inconnue","Surmarque"],0,"On connaît la cause = connue."],
+ ["Stratégie d'alignement :",["Même prix que la concurrence","Prix très bas","Prix très haut"],0,"S'aligner = copier le prix du concurrent."],
+ ["Stratégie de pénétration :",["Prix bas pour gagner vite des clients","Prix haut pour l'image","Même prix que les autres"],0,"Pénétrer le marché = prix bas."],
+ ["La revente à perte :",["PV < PA, interdite sauf exceptions","PV > PA, interdite","Toujours autorisée"],0,"Exceptions : soldes, liquidation, DLC proche."],
+ ["« À consommer de préférence avant » :",["DLC","DDM","Numéro de lot"],1,"DDM = date de durabilité minimale."],
+ ["« À consommer jusqu'au » :",["DLC","DDM","EEG"],0,"DLC = date limite de consommation, danger après."],
+ ["EEG veut dire :",["Étiquettes électroniques de gondole","Étiquettes électromagnétiques garanties","Emballage écologique"],0,"Prix mis à jour automatiquement."],
+ ["La traçabilité permet de :",["Retrouver l'origine et le parcours du produit","Compter le stock","Fixer le prix"],0,"Obligatoire pour la sécurité des clients."],
+ ["Sur un site e-commerce, les données clients sont protégées par :",["Le RGPD","Le DUER","Les CGV"],0,"RGPD = Règlement Général sur la Protection des Données."],
+ ["CGV veut dire :",["Conditions générales de vente","Contrôle général des ventes","Centrale de gestion vendeur"],0,"Obligatoires et visibles sur un site marchand."],
+ ["Zone froide : quels produits ?",["Achat réfléchi, prévu","Achat d'impulsion","Produits en promo"],0,"Le client y va exprès."],
+ ["Présentation feuilletée :",["Sur cintre","Sur mannequin","Pliée sur étagère"],0,"Mannequin = silhouette."],
+ ["Niveau casquette :",["Stock en hauteur, inaccessible aux clients","Le plus vendeur","Premier prix"],0,"Le plus vendeur = niveau des yeux."],
+ ["Une dégustation fait appel au sens :",["Du goût","Du toucher","De l'ouïe"],0,"Marketing sensoriel, 5 sens."],
+ ["Lequel ne fait PAS partie des 5B ?",["Bon prix","Bon endroit","Bon vendeur"],2,"Bon produit, moment, endroit, quantité, prix."],
+ ["IS proche de 1 :",["Le linéaire est correct","Il faut augmenter","Il faut diminuer"],0,">1 augmenter, <1 diminuer."],
+ ["Coefficient multiplicateur :",["PV TTC / PA HT","PV HT / PA TTC","Marge / PV HT"],0,"On passe du prix d'achat HT au prix de vente TTC."],
+ ["Panier moyen :",["CA / nombre de tickets","Tickets / visiteurs","CA / visiteurs"],0,"Tickets / visiteurs × 100 = transformation."],
+ ["Le tableau de bord sert à :",["Comparer les résultats entre deux périodes","Ranger la réserve","Afficher les prix"],0,"Mesurer l'impact d'une action commerciale."]
+];
+
+const E2GEN=[
+ ()=>{const m=R(3,9)*10,s=R(1,5)*5;return mk("Stocks",`Stock minimum ${m}, stock de sécurité ${s}. Stock d'alerte ?`,m+s,[m-s,m,m+2*s],`${m} + ${s} = ${m+s} unités.`)},
+ ()=>{const si=R(10,30)*10,sf=R(5,20)*10,mo=(si+sf)/2,k=R(3,12),v=mo*k;return mk("Stocks",`Stock initial ${si}, stock final ${sf}, ${nf(v)} unités vendues. Coefficient de rotation ?`,k,[v/si,k*2,v/(si+sf)],`Stock moyen (${si} + ${sf}) / 2 = ${nf(mo)}. Rotation ${nf(v)} / ${nf(mo)} = ${k}.`)},
+ ()=>{const k=pick([4,5,6,8,9,10,12]);return mk("Stocks",`Rotation de ${k} sur une année de 360 jours. Durée de stockage ?`,360/k,[k*6,360/k+10,k*10],`360 / ${k} = ${360/k} jours.`," jours")},
+ ()=>{const a=R(5,15)*10,p1=R(3,8),b=R(2,10)*10,p2=p1+R(1,4),c=(a*p1+b*p2)/(a+b);return mk("Stocks",`Stock : ${a} unités à ${p1} €. Entrée : ${b} unités à ${p2} €. CUMP ?`,Math.round(c*100)/100,[(p1+p2)/2,p1,p2],`(${a}×${p1} + ${b}×${p2}) / ${a+b} = ${nf(c)} €.`," €")},
+ ()=>{const d=R(5,40)*100,ca=R(4,20)*10000,t=d/ca*100;return mk("Inventaire",`Démarque ${nf(d)} € TTC, CA ${nf(ca)} € TTC. Taux de démarque ?`,Math.round(t*100)/100,[t*10,t/10,t+1],`${nf(d)} / ${nf(ca)} × 100 = ${nf(t)} %.`," %")},
+ ()=>{const l=R(2,8),n=R(3,6);return mk("Linéaire",`Linéaire au sol ${l} m, ${n} niveaux. Linéaire développé ?`,l*n,[l+n,l*n*2,l*(n-1)],`${l} × ${n} = ${l*n} m.`," m")},
+ ()=>{const a=R(4,10),p=R(3,6),n=R(3,6);return mk("Linéaire",`${a} produits par niveau, ${p} en profondeur, ${n} niveaux. Capacité ?`,a*p*n,[a+p+n,a*n,a*p],`${a} × ${p} × ${n} = ${a*p*n} produits.`)},
+ ()=>{let c=R(10,40),l=R(10,40);while(Math.abs(c-l)<6){l=R(10,40)}const is=c/l;return {t:"Linéaire",q:`Un produit fait ${c} % du CA et occupe ${l} % du linéaire. Que faire ?`,o:sh(["Augmenter son linéaire","Diminuer son linéaire","Ne rien changer"]),c:is>1?"Augmenter son linéaire":"Diminuer son linéaire",e:`IS = ${c} / ${l} = ${nf(is)}. ${is>1?"Plus que 1 : il mérite plus de place.":"Moins que 1 : il prend trop de place."}`}},
+ ()=>{const l=R(2,6),is=pick([0.5,0.8,1.2,1.5,2]);return mk("Linéaire",`Linéaire actuel ${l} m, IS = ${nf(is)}. Nouveau linéaire ?`,l*is,[l/is,l+is,l],`${l} × ${nf(is)} = ${nf(l*is)} m.`," m")},
+ ()=>{const v=R(4,20)*100,r=pick([10,15,20,25,30,40,50]),t=v*r/100;return mk("Indicateurs",`${nf(v)} visiteurs, ${nf(t)} tickets. Taux de transformation ?`,r,[r*2,r/2,100-r],`${nf(t)} / ${nf(v)} × 100 = ${r} %.`," %")},
+ ()=>{const t=R(100,400),p=R(15,60);return mk("Indicateurs",`CA ${nf(t*p)} €, ${t} tickets. Panier moyen ?`,p,[p*2,p+5,p-5],`${nf(t*p)} / ${t} = ${p} €.`," €")},
+ ()=>{const o=R(4,10)*10000,p=pick([80,85,90,95,105,110,120]);return mk("Indicateurs",`Objectif ${nf(o)} €, CA réalisé ${nf(o*p/100)} €. Taux de réalisation ?`,p,[p-10,p+10,200-p],`${nf(o*p/100)} / ${nf(o)} × 100 = ${p} %.`," %")},
+ ()=>{const d=R(20,60)*1000,p=pick([-20,-10,-5,5,8,10,12,15,20,25]),f=d*(1+p/100);return {t:"Indicateurs",...(()=>{const m=mk("",`CA passé de ${nf(d)} € à ${nf(f)} €. Taux d'évolution ?`,Math.abs(p),[Math.abs(p)*2,Math.abs(p)/2,Math.round(Math.abs(f-d)/f*1000)/10],`(${nf(f)} − ${nf(d)}) / ${nf(d)} × 100 = ${p>0?"+":""}${p} %.`," %");const s=p>0?"+":"−";return {q:m.q,o:m.o.map(x=>s+x),c:s+m.c,e:m.e}})()}},
+ ()=>{const h=R(10,80);return mk("Prix",`Prix de vente HT ${h} €, TVA 20 %. Prix TTC ?`,h*1.2,[h+20,h*0.8,h*1.055],`${h} × 1,20 = ${nf(h*1.2)} €.`," €")},
+ ()=>{const a=R(10,40),k=pick([1.25,1.5,2]),v=a*k,m=v-a;return mk("Prix",`Achat HT ${nf(a)} €, vente HT ${nf(v)} €. Taux de marge ?`,m/a*100,[m/v*100,m,k*100],`Marge ${nf(m)} € / achat ${nf(a)} € × 100 = ${nf(m/a*100)} %.`," %")},
+ ()=>{const a=R(10,40),k=pick([1.25,1.5,2]),v=a*k,m=v-a;return mk("Prix",`Achat HT ${nf(a)} €, vente HT ${nf(v)} €. Taux de marque ?`,Math.round(m/v*1000)/10,[m/a*100,m,100-m/v*100],`Marge ${nf(m)} € / vente ${nf(v)} € × 100 = ${nf(m/v*100,1)} %.`," %")}
+];
+
+const COURIR=[
+ ["Qui a écrit Courir ?",["Jean Echenoz","Emmanuel Carrère","Patrick Modiano"],0,"Jean Echenoz, prix Goncourt 1999 pour Je m'en vais."],
+ ["En quelle année Courir est-il paru ?",["2008","1998","2018"],0,"2008, aux Éditions de Minuit."],
+ ["Le héros du livre a vraiment existé. C'est :",["Émile Zátopek","Usain Bolt","Jesse Owens"],0,"Coureur de fond tchécoslovaque, 1922-2000."],
+ ["Courir est :",["Une biographie romancée","Un roman de science-fiction","Une autobiographie"],0,"Une vraie vie racontée avec les outils du roman. Autobiographie = l'auteur raconte sa propre vie."],
+ ["Dans quel pays se passe l'histoire ?",["Tchécoslovaquie","Pologne","Hongrie"],0,"En Moravie, une région de la Tchécoslovaquie (aujourd'hui la République tchèque)."],
+ ["Comment le livre commence-t-il ?",["Les Allemands entrent en Moravie","Émile gagne à Helsinki","Émile meurt"],0,"Le livre s'ouvre sur l'occupation allemande : l'Histoire écrase tout dès le début."],
+ ["Où travaille Émile au début ?",["Dans l'usine de chaussures Bata","Dans une mine","À l'armée"],0,"Usine Bata à Zlín. Ironie : un futur coureur qui fabrique des chaussures."],
+ ["Au début, Émile aime-t-il courir ?",["Non, il n'aime pas le sport","Oui, depuis tout petit","Il est déjà champion"],0,"On l'oblige à courir. C'est ce qui rend l'histoire forte."],
+ ["Lors de la course forcée de l'usine, il finit :",["Deuxième","Dernier","Premier"],0,"Deuxième sans entraînement : il découvre son talent."],
+ ["Comment Émile court-il ?",["Mal : il grimace, sa tête roule, il souffle fort","Avec élégance","Très lentement"],0,"Son style est laid mais il gagne : la volonté plus forte que la beauté."],
+ ["Son surnom :",["La Locomotive","La Gazelle","L'Éclair"],0,"À cause de son souffle bruyant et de sa puissance."],
+ ["Quelle méthode d'entraînement utilise-t-il ?",["Le fractionné : des séries rapides répétées","Rien, il est doué","Seulement de la marche"],0,"Il répète des tours rapides des dizaines de fois. Il court aussi en bottes dans la neige."],
+ ["JO de Londres 1948 :",["Or au 10 000 m, argent au 5 000 m","Or au marathon","Il ne participe pas"],0,"Sa première grande victoire olympique."],
+ ["JO d'Helsinki 1952 :",["Triplé 5 000 m, 10 000 m et marathon","Une seule médaille","Il est blessé"],0,"Exploit unique : il n'avait jamais couru de marathon."],
+ ["Qu'a d'incroyable sa victoire au marathon de 1952 ?",["C'était son premier marathon","Il a couru pieds nus","Il est arrivé en même temps qu'un autre"],0,"Premier marathon de sa vie, et il gagne."],
+ ["Qui est Dana ?",["Sa femme, lanceuse de javelot","Sa sœur","Son entraîneuse"],0,"Dana, championne de javelot."],
+ ["Quel point commun entre Émile et Dana ?",["Ils sont nés le même jour","Ils sont de la même famille","Ils ont le même entraîneur"],0,"Même jour de naissance, en 1922."],
+ ["À Helsinki 1952, Dana :",["Gagne l'or au javelot","Ne participe pas","Finit dernière"],0,"Le même jour que la victoire d'Émile au 5 000 m."],
+ ["Après la guerre, quel régime dirige le pays ?",["Le communisme","La monarchie","La démocratie libérale"],0,"Coup de Prague en 1948 : les communistes prennent le pouvoir."],
+ ["Comment le régime utilise-t-il Émile ?",["Comme outil de propagande","Il l'ignore","Il l'envoie à l'étranger pour toujours"],0,"Ses victoires doivent prouver que le communisme est le meilleur système."],
+ ["Que fait le régime avec ses voyages ?",["Il les contrôle et les limite","Il les paie sans limite","Il n'y en a pas"],0,"Le régime a peur qu'il ne revienne pas (qu'il passe à l'Ouest)."],
+ ["Dans quelle institution Émile fait-il carrière ?",["L'armée","La police","L'université"],0,"Il devient officier : l'armée lui permet de s'entraîner."],
+ ["JO de Melbourne 1956 :",["6e au marathon, c'est le déclin","Nouveau triplé","Il est disqualifié"],0,"L'âge et les blessures : la gloire ne dure pas."],
+ ["Que se passe-t-il en 1968 ?",["Il soutient le Printemps de Prague","Il gagne les JO de Mexico","Il quitte le pays"],0,"Le Printemps de Prague = un mouvement pour plus de liberté."],
+ ["Comment finit le Printemps de Prague ?",["Par l'invasion des chars soviétiques","Par une élection libre","Par une victoire sportive"],0,"Août 1968 : l'URSS envahit la Tchécoslovaquie."],
+ ["Quelle punition reçoit Émile après 1968 ?",["Exclu de l'armée, envoyé faire des métiers pénibles","Une médaille","Rien"],0,"Il devient par exemple éboueur. Le héros national est humilié."],
+ ["À la fin, que finit par faire Émile ?",["Se renier publiquement","Fuir aux États-Unis","Devenir président"],0,"Il se plie au régime pour survivre. Fin triste."],
+ ["Le narrateur d'Echenoz est plutôt :",["Ironique et distant","Très dramatique et larmoyant","Absent"],0,"Il commente avec humour, même les moments durs."],
+ ["Les phrases d'Echenoz sont plutôt :",["Courtes et rythmées","Très longues et lourdes","En vers"],0,"Le rythme de l'écriture rappelle la course."],
+ ["Thème principal du livre :",["L'individu écrasé par l'Histoire et la politique","L'amour impossible","Un crime à résoudre"],0,"Nazisme puis communisme : il court vite mais ne peut pas fuir l'Histoire."],
+ ["Pourquoi l'auteur décrit-il autant le corps ?",["Pour montrer l'effort et la souffrance","Pour faire peur","Par hasard"],0,"Le corps est au centre : grimaces, souffle, douleur."],
+ ["La construction du livre ressemble à :",["Une course : montée, sommet, chute","Un cercle qui revient au départ","Un journal intime"],0,"Gloire puis chute, comme un coureur qui s'épuise."],
+ ["Courir fait partie d'une trilogie de vies. Laquelle n'en fait PAS partie ?",["Ravel","Des éclairs","L'Étranger"],2,"L'Étranger est de Camus. Trilogie d'Echenoz : Ravel, Courir, Des éclairs."],
+ ["Pourquoi l'usine Bata est-elle un détail ironique ?",["Un futur coureur qui fabrique des chaussures","Bata fabrique des voitures","Bata est une équipe de foot"],0,"Echenoz aime ce genre de petite ironie."],
+ ["Émile est présenté comme un héros :",["Ordinaire, modeste","Arrogant","Méchant"],0,"Un homme simple, gentil, pas un surhomme."],
+ ["Quel est l'adversaire le plus fort d'Émile dans le livre ?",["Le pouvoir politique","Un coureur américain","Sa femme"],0,"Il bat tous les coureurs, mais pas le régime."],
+ ["Bon exemple pour le sujet « Le sport est-il politique ? » :",["Le régime utilise les victoires d'Émile","Émile aime sa femme","Émile travaille chez Bata"],0,"La propagande est l'exemple direct."],
+ ["Pour une copie sur un livre que tu n'as pas lu en entier :",["Parler des scènes clés sans inventer de citations","Inventer des citations","Ne pas parler du livre"],0,"Une fausse citation fait perdre des points et de la crédibilité."]
+];
+
+const ECO=[
+ ["Combien y a-t-il de grands agents économiques ?",["5","3","7"],0,"Ménages, entreprises, banques, administrations publiques, reste du monde."],
+ ["Rôle principal des ménages :",["Consommer","Produire","Prélever les impôts"],0,"Ils achètent des biens et services."],
+ ["Rôle des banques :",["Financer l'économie et accorder des crédits","Fabriquer des biens","Voter les lois"],0,"Elles prêtent de l'argent."],
+ ["Rôle des administrations publiques :",["Services publics et collecte des impôts","Vendre des voitures","Faire des bénéfices"],0,"État, mairies… services non marchands."],
+ ["Le « reste du monde », c'est :",["Les échanges avec les autres pays","Les gens sans emploi","Les banques"],0,"Importations et exportations."],
+ ["Mettre les produits à disposition des clients, c'est :",["La distribution","La production","La consommation"],0,"Ex : un magasin comme Gertrude."],
+ ["Un restaurant qui vend un repas, c'est une production :",["Marchande","Non marchande","Illégale"],0,"Vendue à un prix qui couvre au moins le coût."],
+ ["L'école publique, c'est une production :",["Non marchande","Marchande","Privée"],0,"Gratuite ou presque, financée par les impôts."],
+ ["Un marché, c'est :",["La rencontre de l'offre et de la demande","Un magasin seulement","Une banque"],0,"Il peut être réel ou virtuel (un site internet)."],
+ ["L'offre, c'est :",["Ce que les vendeurs veulent vendre","Ce que les clients veulent acheter","Le prix"],0,"Demande = côté clients."],
+ ["La demande, c'est :",["Ce que les consommateurs veulent acheter","Ce que les vendeurs produisent","Les impôts"],0,"Offre = côté vendeurs."],
+ ["Le marché du travail met en relation :",["Employeurs et personnes qui cherchent un emploi","Clients et magasins","Banques et États"],0,"Les 3 marchés : biens et services, travail, capitaux."],
+ ["Le marché des capitaux concerne :",["L'argent (prêts, placements)","Les capitales des pays","Les vêtements"],0,"Capitaux = argent."],
+ ["La concurrence, c'est :",["Plusieurs entreprises qui proposent des produits proches","Une seule entreprise sur le marché","Un accord entre clients"],0,"Elle pousse à baisser les prix et à innover."],
+ ["Lequel n'est PAS un facteur de la consommation ?",["La météo de la Lune","Le revenu","La publicité"],0,"Facteurs : revenu, prix, goûts et habitudes, publicité, pouvoir d'achat."],
+ ["Le pouvoir d'achat, c'est :",["Ce qu'un ménage peut acheter avec son revenu","Le salaire brut","Le prix d'un produit"],0,"Il dépend du revenu ET des prix."],
+ ["L'inflation, c'est :",["Une hausse générale et durable des prix","Une baisse des salaires","Une hausse d'un seul prix"],0,"Générale = presque tous les prix. Durable = sur du temps."],
+ ["Les prix montent de 5 %, les salaires de 2 %. Le pouvoir d'achat :",["Baisse","Monte","Ne bouge pas"],0,"Les prix montent plus vite que les revenus."],
+ ["Les salaires montent de 4 %, les prix de 1 %. Le pouvoir d'achat :",["Monte","Baisse","Ne bouge pas"],0,"Les revenus montent plus vite que les prix."],
+ ["Lequel n'est PAS un objectif d'une entreprise ?",["Perdre des clients","Faire des bénéfices","Gagner des parts de marché"],0,"Objectifs : bénéfices, CA, fidélisation, parts de marché, développement."],
+ ["Formule du chiffre d'affaires :",["Prix de vente × quantités vendues","Prix d'achat − prix de vente","Bénéfice + impôts"],0,"CA = PV × Q."],
+ ["Les 3 éléments du contrat de travail :",["Travail, salaire, lien de subordination","Travail, vacances, voiture","Salaire, prime, mutuelle"],0,"Subordination = le salarié suit les ordres de l'employeur."],
+ ["CDI veut dire :",["Contrat à durée indéterminée","Contrat de durée immédiate","Contrat d'intérim"],0,"Pas de date de fin, emploi stable."],
+ ["Un contrat pour remplacer une salariée en congé maternité :",["CDD","CDI","Aucun"],0,"Événement précis, emploi temporaire = CDD."],
+ ["Le droit, c'est :",["L'ensemble des règles qui organisent la vie en société","Les conseils des parents","Le règlement d'un jeu"],0,"Il protège, règle les conflits, garantit les libertés, sanctionne."],
+ ["La norme la plus forte en France :",["La Constitution","Un règlement","Une loi"],0,"Puis les traités, puis les lois, puis les règlements."],
+ ["Un client, c'est une personne :",["Physique","Morale","Publique"],0,"Personne physique = un être humain."],
+ ["Une entreprise (société), c'est une personne :",["Morale","Physique","Imaginaire"],0,"Organisation reconnue par le droit."],
+ ["Une association, c'est une personne :",["Morale","Physique","Pénale"],0,"Comme les entreprises et les sociétés."],
+ ["Un contrat, c'est :",["Un accord qui crée des obligations","Une simple promesse sans valeur","Une loi"],0,"Ex : vente, travail, location."],
+ ["Laquelle n'est PAS une condition de validité d'un contrat ?",["Être signé devant la police","Le consentement","La capacité juridique"],0,"Les 3 : consentement, capacité, contenu licite et certain."],
+ ["On force quelqu'un à signer sous la menace. Quelle condition manque ?",["Le consentement","La capacité","Le contenu licite"],0,"Le consentement doit être libre."],
+ ["Un enfant de 8 ans signe l'achat d'une voiture. Quelle condition manque ?",["La capacité juridique","Le consentement","Le prix"],0,"Un mineur n'a pas la capacité de signer ce type de contrat."],
+ ["Un contrat de vente de drogue est :",["Non valable : contenu illicite","Valable s'il est signé","Valable entre amis"],0,"Le contenu doit respecter la loi."],
+ ["Une obligation, c'est :",["Un devoir juridique à respecter","Un conseil","Un cadeau"],0,"Payer, livrer, faire, ne pas faire."],
+ ["Dans une vente, le client a l'obligation de :",["Payer","Livrer","Fabriquer"],0,"Le vendeur, lui, doit livrer."],
+ ["Un salarié qui ne doit pas travailler pour un concurrent, c'est une obligation :",["De ne pas faire","De payer","De livrer"],0,"S'abstenir de faire quelque chose."],
+ ["La garantie légale de conformité protège contre :",["Un produit pas conforme à ce qui était prévu","Un produit qui ne plaît plus","Un vol"],0,"Durée : 2 ans."],
+ ["Une machine à laver tombe en panne à cause d'un défaut caché au départ :",["Garantie des vices cachés","Droit de rétractation","Garantie commerciale"],0,"Défaut caché qui rend le produit inutilisable ou presque."],
+ ["La garantie commerciale est :",["Une garantie en plus, proposée par le vendeur ou la marque","Obligatoire par la loi","La même que la garantie légale"],0,"Elle s'ajoute aux garanties légales."],
+ ["Délai de rétractation pour un achat sur internet :",["14 jours","7 jours","30 jours"],0,"Achat à distance : 14 jours pour changer d'avis."],
+ ["Tu achètes un jean en magasin et il ne te plaît plus. Droit de rétractation ?",["Non, seulement pour les achats à distance","Oui, 14 jours","Oui, 30 jours"],0,"En magasin, un échange est un geste commercial, pas un droit."],
+ ["Léa commande sur internet, change d'avis 10 jours après. Peut-elle se rétracter ?",["Oui, c'est moins de 14 jours","Non, c'est trop tard","Non, jamais sur internet"],0,"10 jours, c'est moins que 14."],
+ ["Responsabilité civile =",["Réparer un dommage","Sanctionner une infraction","Voter une loi"],0,"Souvent avec des dommages et intérêts (de l'argent)."],
+ ["Responsabilité pénale =",["Sanctionner une infraction à la loi","Réparer un dommage","Signer un contrat"],0,"Amende, prison. Ex : escroquerie, fraude."],
+ ["Un vendeur fait tomber le téléphone d'un client par accident :",["Responsabilité civile","Responsabilité pénale","Aucune"],0,"Accident = il doit réparer, pas d'infraction volontaire."],
+ ["Un commerçant trompe volontairement ses clients (fraude) :",["Responsabilité pénale","Responsabilité civile seulement","Aucune"],0,"Infraction à la loi = sanction pénale."],
+ ["Un litige, c'est :",["Un désaccord entre plusieurs personnes","Un contrat","Une garantie"],0,"Ex : un magasin refuse d'appliquer la garantie."],
+ ["Premier réflexe pour régler un litige :",["Trouver un accord à l'amiable","Aller directement au tribunal","Ne rien faire"],0,"Ordre : amiable → médiateur → justice."],
+ ["Le médiateur :",["Aide les deux parties à trouver un accord","Juge et punit","Est l'avocat du client"],0,"Il est neutre. La justice vient en dernier."],
+ ["Méthode du cas pratique, dans l'ordre :",["Faits → question → règle → solution","Solution → faits → règle","Règle → solution seulement"],0,"Toujours appliquer la règle aux faits."]
+];
+
+const ECOGEN=()=>{const p=R(5,60),q=R(2,30)*10,c=p*q;return {q:`Un produit vendu ${p} € en ${q} exemplaires. Chiffre d'affaires ?`,o:sh([nf(c)+" €",nf(p+q)+" €",nf(c*2)+" €"]),c:nf(c)+" €",e:`CA = ${p} × ${q} = ${nf(c)} €.`}};
+
+const HG=[
+ ["Dates de la guerre froide :",["1947 – 1991","1939 – 1945","1914 – 1918"],0,"De la rupture entre les alliés de 1945 jusqu'à la disparition de l'URSS."],
+ ["Les deux superpuissances de la guerre froide :",["États-Unis et URSS","France et Allemagne","Chine et Japon"],0,"Deux blocs : l'Ouest (USA) et l'Est (URSS)."],
+ ["Le modèle des États-Unis :",["Capitalisme et démocratie libérale","Communisme","Monarchie"],0,"Libertés, élections, économie de marché."],
+ ["Le modèle de l'URSS :",["Communisme, parti unique, économie planifiée par l'État","Capitalisme","Démocratie libérale"],0,"Pas d'élections libres, l'État dirige l'économie."],
+ ["Pourquoi dit-on « froide » ?",["Pas d'affrontement direct entre USA et URSS","Elle a eu lieu en hiver","Elle s'est passée en Sibérie"],0,"Les deux ont la bombe atomique : se battre directement serait suicidaire."],
+ ["La dissuasion nucléaire, c'est :",["Avoir la bombe pour décourager l'autre d'attaquer","Lancer la bombe en premier","Interdire la bombe"],0,"Équilibre de la terreur : personne n'ose attaquer."],
+ ["L'URSS a la bombe atomique depuis :",["1949","1945","1962"],0,"Les USA l'ont depuis 1945 (Hiroshima)."],
+ ["Le « rideau de fer » :",["La frontière qui coupe l'Europe en deux blocs","Un mur à Moscou","Une arme soviétique"],0,"Expression de Churchill en 1946."],
+ ["Doctrine Truman (1947) :",["Endiguer, c'est-à-dire bloquer l'expansion du communisme","Envahir l'URSS","Quitter l'Europe"],0,"Endiguement = containment en anglais."],
+ ["Le plan Marshall (1947) :",["Aide financière des USA pour reconstruire l'Europe de l'Ouest","Un plan d'attaque","Un traité de paix avec l'URSS"],0,"Aider l'Europe à se relever pour qu'elle ne bascule pas vers le communisme."],
+ ["Réponse soviétique en 1947 :",["Doctrine Jdanov : le monde est divisé en deux camps","Plan Marshall","OTAN"],0,"L'URSS refuse le plan Marshall pour son bloc."],
+ ["Blocus de Berlin (1948-1949) :",["L'URSS bloque Berlin-Ouest, les USA le ravitaillent par avion","Les USA bloquent Moscou","Une course à pied"],0,"Pont aérien : près d'un an de ravitaillement par les airs."],
+ ["Après la crise de Berlin, l'Allemagne est coupée en :",["RFA à l'Ouest et RDA à l'Est (1949)","Trois pays","Elle reste unie"],0,"RFA = bloc de l'Ouest, RDA = bloc de l'Est."],
+ ["L'OTAN (1949), c'est :",["L'alliance militaire du bloc de l'Ouest","L'alliance du bloc de l'Est","L'ONU"],0,"Autour des États-Unis."],
+ ["Le pacte de Varsovie (1955), c'est :",["L'alliance militaire du bloc de l'Est","Un accord commercial","Un traité de paix"],0,"Autour de l'URSS."],
+ ["Guerre de Corée :",["1950 – 1953","1962","1989"],0,"Le Nord communiste attaque le Sud. Fin : la Corée reste coupée en deux."],
+ ["Mur de Berlin construit en :",["1961","1945","1989"],0,"Pour empêcher les habitants de l'Est de fuir vers l'Ouest."],
+ ["Chute du mur de Berlin :",["9 novembre 1989","1961","1991"],0,"Symbole de la fin de la guerre froide."],
+ ["Crise de Cuba (1962) :",["L'URSS installe des missiles nucléaires à Cuba","Les USA envahissent l'URSS","Cuba attaque le Mexique"],0,"Le monde frôle la guerre nucléaire."],
+ ["Présidents pendant la crise de Cuba :",["Kennedy (USA) et Khrouchtchev (URSS)","Truman et Staline","Bush et Gorbatchev"],0,"Fin : l'URSS retire ses missiles, les USA retirent les leurs de Turquie."],
+ ["Après Cuba, le « téléphone rouge » (1963) sert à :",["Une ligne directe entre Washington et Moscou","Espionner les citoyens","Appeler les pompiers"],0,"Début de la détente : éviter une guerre par erreur."],
+ ["La détente, c'est :",["Une période où les tensions baissent","La fin de l'URSS","Une guerre nucléaire"],0,"Années 1960-1970 : accords pour limiter les armes."],
+ ["Guerre du Vietnam :",["Les USA combattent le Vietnam du Nord communiste et perdent","L'URSS envahit le Vietnam","Une guerre en Europe"],0,"Retrait américain en 1973, Saigon tombe en 1975."],
+ ["Insurrection de Budapest (1956) :",["Révolte en Hongrie écrasée par les chars soviétiques","Victoire de la Hongrie","Une crise à Cuba"],0,"L'URSS ne laisse personne quitter son bloc."],
+ ["Printemps de Prague (1968) :",["Les Tchécoslovaques veulent plus de liberté, l'URSS envoie ses chars","Une fête de printemps","Une révolte aux USA"],0,"C'est le même événement qui fait tomber Émile dans Courir."],
+ ["L'URSS envahit l'Afghanistan en :",["1979","1956","1991"],0,"Fin de la détente, retour des tensions."],
+ ["Course aux armements :",["Les deux blocs fabriquent de plus en plus d'armes","Une course de chars","Un sport olympique"],0,"Surtout des armes nucléaires."],
+ ["Spoutnik (1957) :",["Premier satellite artificiel, soviétique","Première fusée américaine","Un missile à Cuba"],0,"Début de la course à l'espace."],
+ ["Premiers pas sur la Lune (1969) :",["Les Américains, mission Apollo 11","Les Soviétiques","Les Chinois"],0,"Victoire des USA dans la course à l'espace. Gagarine (URSS) avait été le 1er homme dans l'espace en 1961."],
+ ["Dernier dirigeant de l'URSS :",["Gorbatchev","Staline","Khrouchtchev"],0,"Réformes : perestroïka (économie) et glasnost (transparence)."],
+ ["Fin de l'URSS :",["Décembre 1991","Novembre 1989","1975"],0,"Fin officielle de la guerre froide. Le mur est tombé en 1989, l'URSS en 1991."],
+ ["Guerre du Golfe : qui envahit le Koweït en août 1990 ?",["L'Irak de Saddam Hussein","L'Iran","L'Arabie saoudite"],0,"2 août 1990."],
+ ["Pourquoi l'Irak envahit-il le Koweït ?",["Pour son pétrole et effacer ses dettes","Pour la religion","Pour les JO"],0,"Le Koweït est petit mais très riche en pétrole."],
+ ["Réaction de l'ONU :",["Elle condamne l'invasion et autorise l'usage de la force","Elle soutient l'Irak","Elle ne fait rien"],0,"Ultimatum : retrait de l'Irak avant le 15 janvier 1991."],
+ ["Qui mène la coalition contre l'Irak ?",["Les États-Unis","L'URSS","La Chine"],0,"Président George Bush (le père). Environ 35 pays, dont la France."],
+ ["Nom de l'opération militaire de janvier-février 1991 :",["Tempête du désert","Overlord","Barbarossa"],0,"Desert Storm : bombardements puis offensive terrestre éclair."],
+ ["La France dans la guerre du Golfe :",["Elle participe à la coalition (opération Daguet)","Elle soutient l'Irak","Elle reste neutre"],0,"Daguet = nom de l'opération française."],
+ ["Résultat de la guerre du Golfe :",["Le Koweït est libéré en février 1991","L'Irak garde le Koweït","Saddam Hussein est renversé"],0,"Mais Saddam Hussein reste au pouvoir jusqu'en 2003."],
+ ["Pourquoi la guerre du Golfe marque un nouveau monde ?",["Premier grand conflit après la guerre froide, USA et URSS ne s'opposent plus","Elle déclenche la guerre froide","Elle oppose USA et URSS"],0,"L'URSS laisse faire. Bush parle de « nouvel ordre mondial »."],
+ ["Que reste-t-il du monde après 1991 ?",["Une seule superpuissance : les États-Unis","Deux blocs","Aucune puissance"],0,"Monde unipolaire, dominé par les USA."],
+ ["Particularité médiatique de la guerre du Golfe :",["Suivie en direct à la télévision (CNN)","Aucune image","Seulement à la radio"],0,"Première guerre filmée en direct en continu."],
+ ["Le Koweït libéré, l'armée irakienne en fuite :",["Incendie des puits de pétrole","Rend tout intact","Reste au Koweït"],0,"Catastrophe écologique."]
+];
+
+const E33=[
+ ["Durée maximale de ta présentation à l'oral E33 :",["10 minutes","20 minutes","5 minutes"],0,"10 min de présentation, puis 10 min de questions du jury."],
+ ["Qui compose le jury de l'E33 ?",["Ta tutrice + un prof","Deux profs inconnus","Le directeur du lycée"],0,"Tutrice d'entreprise + un enseignant."],
+ ["Gertrude est :",["Une marque indépendante créée par un couple marseillais","Une filiale de Lacoste","Une franchise américaine"],0,"Créée en 2008."],
+ ["Adresse de la boutique :",["42 rue Paradis, Marseille","Vieux-Port","La Canebière"],0,"En plein centre-ville."],
+ ["Forme juridique de Gertrude :",["SAS, société par actions simplifiée","SARL","Association"],0,"Avec 4 salariés dans la boutique."],
+ ["Toutes les boutiques appartiennent à la marque, c'est donc :",["Une succursale","Une franchise","Un groupement"],0,"Succursale = appartient à l'enseigne, responsable salarié (≠ franchise)."],
+ ["Horaires de la boutique :",["Lundi au samedi, 10 h – 19 h","7 j/7, 24 h/24","Mardi au dimanche, 9 h – 20 h"],0,"Et les dimanches de décembre, 10 h – 18 h, pour les fêtes."],
+ ["Gertrude vend surtout :",["Du sportswear (doudounes, vestes, sweats, casquettes)","De l'alimentaire","Des meubles"],0,"La casquette est un produit phare."],
+ ["Gertrude a été créée en :",["2008","1998","2020"],0,"Marque en pleine ascension, plus de 5 ouvertures en France."],
+ ["Position de Gertrude sur son marché :",["Challenger, image qui va vers plus mode","Leader mondial","Discount"],0,"Concurrents : Lacoste, Ralph Lauren, et Sandro, Maje rue Paradis."],
+ ["Outil utilisé pour la zone de chalandise :",["Smappen, en isochrones à pied","Excel","Google Docs"],0,"Isochrone = même temps de trajet. À pied car clients du centre-ville."],
+ ["Les 3 zones de chalandise :",["Primaire, secondaire, tertiaire","Chaude, froide, tiède","Nord, sud, centre"],0,"De la plus proche à la plus lointaine."],
+ ["Gertrude fidélise d'abord par :",["Le conseil personnalisé et le SAV","Une carte à points","Des pubs TV"],0,"SAV = service après-vente."],
+ ["Ta réclamation client du 24 mars 2026 :",["Une veste défectueuse réparée chez Josie Couture","Un remboursement refusé","Un vol en boutique"],0,"Tu as aussi créé le compte client pour le suivi."],
+ ["Omnicanal chez Gertrude :",["Boutique + site e-commerce + Instagram","Boutique seule","Téléphone seulement"],0,"Plusieurs canaux reliés entre eux."],
+ ["Une force de Gertrude (SWOT) :",["Image premium et emplacement rue Paradis","Pas de programme de fidélité","Ventes saisonnières"],0,"Aussi : livraison à domicile."],
+ ["Une faiblesse de Gertrude (SWOT) :",["Pas de programme de fidélité ni de questionnaire","Image premium","Marque en expansion"],0,"Faiblesse = interne et négatif."],
+ ["Une menace (SWOT) :",["Concurrents premium dans la rue","Touristes","Réseaux sociaux"],0,"Menace = externe et négatif. Aussi : ventes saisonnières, achats en ligne."],
+ ["Ta problématique :",["Comment récompenser et mieux connaître les clients sans abîmer l'image premium ?","Comment baisser les prix ?","Comment recruter ?"],0,"D'où 2 actions : carte + questionnaire."],
+ ["Action 1, la carte de fidélité :",["10 cases, 1 achat = 1 tampon, au 10e : −10 % sur le site","Points cumulés en appli","Remise immédiate de 20 %"],0,"Recto sobre : juste « Gertrude »."],
+ ["Budget de la carte :",["Environ 60 €","Environ 600 €","Gratuit"],0,"40 € pour 200 cartes + 20 € pour le tampon."],
+ ["Objectif de la carte :",["200 cartes en 3 mois","50 cartes en 1 an","1 000 cartes en 1 semaine"],0,"Code valable 3 mois."],
+ ["Pourquoi la carte est rentable ?",["La remise n'arrive qu'après 10 achats déjà payés","Elle est vendue 10 €","Elle remplace les soldes"],0,"Le client a déjà beaucoup dépensé avant la remise."],
+ ["Pourquoi le code est sur le site et pas en boutique ?",["Pour amener le client vers le site : omnicanal","Parce que la caisse ne sait pas","Pour éviter les vols"],0,"Boutique → site."],
+ ["Action 2, le questionnaire :",["En caisse, 1 mois en janvier, papier ou QR code","Par courrier pendant 1 an","Par téléphone"],0,"Évalue accueil, conseil, produits, prix, SAV."],
+ ["Le NPS se calcule :",["% de promoteurs − % de détracteurs","Moyenne des notes","Nombre de réponses × 10"],0,"Promoteurs = 9 et 10, détracteurs = 0 à 6."],
+ ["Un client qui met 7 ou 8 au NPS est :",["Passif (ni l'un ni l'autre)","Promoteur","Détracteur"],0,"Il ne compte ni en plus ni en moins."],
+ ["Objectif du questionnaire :",["50 réponses et un NPS positif","1 000 réponses","Un NPS de 100"],0,"Budget ≈ 15 €."],
+ ["L'action que tu préfères :",["La carte, elle récompense et se mesure facilement","Le questionnaire","Aucune"],0,"Le questionnaire peut venir ensuite pour l'améliorer."],
+ ["Satisfaction et fidélisation :",["Un client satisfait n'est pas forcément fidèle","C'est la même chose","La fidélisation vient avant"],0,"Fidéliser = faire revenir et racheter."],
+ ["Comment mesurer si la carte marche ?",["Cartes données, cartes complètes, codes utilisés, clients qui reviennent","Le nombre de likes","Le CA de Lacoste"],0,"Des indicateurs chiffrés."]
+];
+const PROBA=[
+ ["Une probabilité est toujours :",["Entre 0 et 1","Entre 0 et 100","Positive ou négative"],0,"0 = impossible, 1 = sûr."],
+ ["P(A) = 0,4. P(Ā) = ?",["0,6","0,4","1,4"],0,"Contraire : 1 − 0,4."],
+ ["Ā se lit :",["A barre, « A ne se passe pas »","A au carré","A et B"],0,"L'événement contraire."],
+ ["Dans un arbre, sur un même chemin, on :",["Multiplie","Additionne","Soustrait"],0,"A puis B = multiplier les branches."],
+ ["Pour avoir P(B) tout court dans un arbre :",["On additionne tous les chemins qui finissent par B","On multiplie tout","On prend la plus grande branche"],0,"Formule des probabilités totales."],
+ ["Les branches qui partent d'un même point font au total :",["1","0","100"],0,"Ex : 0,3 et 0,7."],
+ ["A∩B veut dire :",["A et B en même temps","A ou B","Ni A ni B"],0,"∩ = « et »."],
+ ["P_A(B) se lit :",["Probabilité de B sachant A","Probabilité de A fois B","Probabilité de A sachant B"],0,"On ne regarde que le groupe A."],
+ ["Dans un tableau, P_A(B) =",["Effectif de A∩B ÷ effectif de A","Effectif de A ÷ total","Effectif de B ÷ total"],0,"Le nouveau total, c'est A."],
+ ["Dans un tableau, une probabilité simple =",["Effectif ÷ total général","Total ÷ effectif","Effectif × total"],0,"Ex : 50 ÷ 80 = 0,625."],
+ ["A et B sont indépendants si :",["P(A) × P(B) = P(A∩B)","P(A) = P(B)","P(A) + P(B) = 1"],0,"L'un n'influence pas l'autre."],
+ ["P_A(B) et P_B(A) sont-ils égaux ?",["Non, on ne divise pas par le même groupe","Oui, toujours","Seulement si A = B"],0,"Piège classique."],
+ ["Pièce équilibrée lancée 2 fois. P(pile puis pile) ?",["0,25","0,5","1"],0,"0,5 × 0,5."],
+ ["Tu trouves une probabilité de 1,3 :",["Il y a une erreur","C'est possible","C'est 130 %, normal"],0,"Une proba ne dépasse jamais 1."],
+ ["10 % de 70 ordinateurs, ça fait :",["7","10","0,7"],0,"0,10 × 70 = 7."],
+ ["Dans un tableau croisé, l'effectif de A seul se lit :",["Ligne A, colonne Total","Au croisement A et B","En haut à gauche"],0,"La case au croisement = les deux en même temps."]
+];
+const PGEN=[
+ ()=>{const a=pick([.1,.2,.3,.4,.6,.7,.8,.9]);return {q:`P(A) = ${nf(a)}. Combien vaut P(Ā) ?`,o:sh([nf(1-a),nf(a),nf(1+a)]),c:nf(1-a),e:`1 − ${nf(a)} = ${nf(1-a)}.`}},
+ ()=>{const a=R(1,9)/10,b=R(1,9)/10,p=Math.round(a*b*100)/100;return {q:`Arbre : A avec ${nf(a)}, puis B sachant A avec ${nf(b)}. P(A∩B) ?`,o:sh([nf(p),nf(a+b),nf(Math.abs(a-b)||0.05)]),c:nf(p),e:`Sur un chemin on multiplie : ${nf(a)} × ${nf(b)} = ${nf(p)}.`}},
+ ()=>{const t=R(4,10)*20,a=R(2,t/20)*10;return {q:`Tableau : ${a} élèves de A sur ${t} au total. P(A) ?`,o:sh([nf(a/t,3),nf(t/a,3),nf((a+10)/t,3)]),c:nf(a/t,3),e:`Effectif ÷ total : ${a} ÷ ${t} = ${nf(a/t,3)}.`}}
+];
+
+const E2BANK=QZ.filter((q,i)=>![1,2,3,5,11,13,14].includes(i)).concat(MORE);
+const S={
+ e2:{n:"E2 technique pro",w:"Jeu. 17 · 9 h",bank:E2BANK,gen:E2GEN,g:4},
+ hg:{n:"Histoire-géo",w:"Jeu. 17 · 13 h 30",bank:HG,g:0}
+};
+let st={wins:{},miss:{}};
+try{const s=JSON.parse(localStorage.getItem("qg")||"null");if(s&&s.wins&&s.miss)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem("qg",JSON.stringify(st))}catch(e){}};
+const decks={},gdecks={};
+const fromB=(k,i)=>{const x=S[k].bank[i];return {s:k,i,q:x[0],o:sh(x[1]),c:x[1][x[2]],e:x[3]}};
+const pickB=k=>{if(!decks[k]||!decks[k].length)decks[k]=sh(S[k].bank.map((_,j)=>j));return fromB(k,decks[k].pop())};
+const pickG=k=>{if(!gdecks[k]||!gdecks[k].length)gdecks[k]=sh(S[k].gen.map((_,j)=>j));const g=S[k].gen[gdecks[k].pop()]();return {s:k,q:g.q,o:g.o,c:g.c,e:g.e}};
+const keys=Object.keys(S);
+const missList=()=>Object.keys(st.miss).filter(id=>S[id.split(":")[0]]);
+const draw=m=>{
+ if(m==="run")return draw(runSub());
+ if(m==="err")return sh(missList()).slice(0,10).map(id=>{const [k,i]=id.split(":");return fromB(k,+i)});
+ if(m==="mix")return Array.from({length:10},()=>{const k=pick(keys);return S[k].gen&&Math.random()<.3?pickG(k):pickB(k)});
+ const out=[];for(let i=0;i<S[m].g;i++)out.push(pickG(m));while(out.length<10)out.push(pickB(m));return sh(out);
+};
+let runCycle=[],runIdx=0;const runSub=()=>{if(!runCycle.length)runCycle=sh(keys);return runCycle[runIdx%runCycle.length]};
+let mode="run",queue=[],total=10,errs=0,serie=1,timer=null,cur=null;
+let runK=null;const label=m=>m==="run"?"Marathon · "+S[runK||runSub()].n:m==="mix"?"Mélange E2 + histoire-géo":m==="err"?"Mes erreurs":S[m].n;
+const subs=()=>{const n=missList().length;$("#subs").innerHTML=`<button type="button" class="sub wide run ${mode==="run"?"on":""}" data-m="run"><span><b>Marathon : tout, à l'infini</b>10 questions d'une matière, puis la suivante, E2 puis histoire-géo, en alternance</span><i>${st.wins.run||0} série${(st.wins.run||0)>1?"s":""}</i></button>`+keys.map(k=>`<button type="button" class="sub ${mode===k?"on":""}" data-m="${k}"><b>${esc(S[k].n)}</b><span>${esc(S[k].w)} · ${S[k].bank.length}${S[k].gen?" questions + calculs":" questions"}</span><i>${st.wins[k]||0} série${(st.wins[k]||0)>1?"s":""} validée${(st.wins[k]||0)>1?"s":""}</i></button>`).join("")+`<button type="button" class="sub wide ${mode==="mix"?"on":""}" data-m="mix"><span><b>Mélange</b>E2 et histoire-géo au hasard</span><i>${st.wins.mix||0} validée${(st.wins.mix||0)>1?"s":""}</i></button><button type="button" class="sub wide ${mode==="err"?"on":""}" data-m="err"><span><b>Mes erreurs</b>Seulement les questions que tu as déjà ratées</span><i>${n} à revoir</i></button>`};
+const head=()=>{const d=total-queue.length;$("#qname").textContent=label(mode);$("#qbest").textContent=`Série ${serie} · ${errs} erreur${errs>1?"s":""}`;$("#qnum").textContent=`${d} / ${total} justes`;$("#qfill").style.width=(total?d/total*100:0)+"%"};
+const start=m=>{clearInterval(timer);mode=m;serie=1;if(m==="run"){runCycle=sh(keys);runIdx=0}newSerie()};
+const newSerie=()=>{clearInterval(timer);runK=mode==="run"?runSub():null;queue=draw(mode);total=queue.length;errs=0;subs();
+ if(!queue.length){head();$("#qbox").className="qz end";$("#qbox").innerHTML=`<b>Aucune erreur à revoir</b><p>Fais des séries dans une matière : chaque question ratée arrive ici.</p>`;return}
+ showQ()};
+const showQ=()=>{head();if(!queue.length)return endSerie();cur=queue[0];$("#qbox").className="qz";$("#qbox").innerHTML=`<div class="tagq">${esc(S[cur.s].n)}</div><p>${esc(cur.q)}</p><div class="opts">${cur.o.map(o=>`<button type="button" class="opt">${esc(o)}</button>`).join("")}</div><div class="expl">${esc(cur.e)}</div><button type="button" class="btn" id="nx" hidden>Question suivante</button>`};
+const endSerie=()=>{if(mode==="run"){const k=runSub();st.wins[k]=(st.wins[k]||0)+1;runIdx++;if(runIdx%runCycle.length===0){const l=runCycle[runCycle.length-1];do runCycle=sh(keys);while(keys.length>1&&runCycle[0]===l)}}st.wins[mode]=(st.wins[mode]||0)+1;save();subs();head();
+ const left=missList().length;let n=6;
+ $("#qbox").className="qz end";
+ $("#qbox").innerHTML=`<b>Série ${serie} validée</b>${mode==="run"?`<p>Prochaine matière : <strong>${esc(S[runSub()].n)}</strong></p>`:""}<p>${errs?errs+" erreur"+(errs>1?"s":"")+" corrigée"+(errs>1?"s":"")+". La prochaine, vise zéro.":"Zéro erreur du premier coup."}</p>${mode==="err"?`<p>${left} erreur${left>1?"s":""} encore à revoir.</p>`:""}<p>Nouvelle série dans <span id="cd">${n}</span> s</p><button type="button" class="btn" id="go">Lancer maintenant</button> <button type="button" class="btn ghost" id="stop">Pause</button>`;
+ timer=setInterval(()=>{n--;const c=$("#cd");if(c)c.textContent=n;if(n<=0){serie++;newSerie()}},1000)};
+$("#subs").addEventListener("click",e=>{const b=e.target.closest(".sub");if(b){start(b.dataset.m);if(innerWidth<900)$("#quiz").scrollIntoView()}});
+$("#qbox").addEventListener("click",e=>{
+ if(e.target.id==="go"){serie++;newSerie();return}
+ if(e.target.id==="stop"){clearInterval(timer);e.target.closest(".end").querySelector("p:last-of-type").textContent="En pause.";return}
+ if(e.target.id==="nx"){showQ();return}
+ const b=e.target.closest(".opt");if(!b||$("#qbox").classList.contains("done"))return;
+ $("#qbox").classList.add("done");
+ const ok=b.textContent===cur.c;
+ $("#qbox").querySelectorAll(".opt").forEach(x=>{if(x.textContent===cur.c)x.classList.add("good")});
+ queue.shift();
+ const id=cur.i!==undefined?cur.s+":"+cur.i:null;
+ if(!ok){b.classList.add("bad");errs++;if(id)st.miss[id]=1;cur.o=sh(cur.o);queue.push(cur)}
+ else if(mode==="err"&&id&&!queue.includes(cur)){delete st.miss[id]}
+ save();head();const nx=$("#nx");nx.hidden=false;nx.textContent=ok?"Question suivante":"Compris, suivante (elle reviendra)";nx.focus();
+});
+const DAYS=[
+ ["Mardi 15 · après l'épreuve","",[["15 h 30","Pause 30 min, tu l'as mérité"],["Soir","E2 : 3 séries · histoire-géo : 3 séries"]]],
+ ["Mercredi 16 · le jour clé","",[["Matin","E2 : 4 séries (beaucoup de calculs)"],["Après-midi","Histoire-géo : 4 séries"],["Soir","Mélange : 2 séries · Mes erreurs jusqu'à 0"]]],
+ ["Jeudi 17","ex",[["7 h","E2 : 2 séries"],["9 h – 12 h","ÉPREUVE E2 technique pro","x"],["12 h","Histoire-géo : 2 séries · Mes erreurs"],["13 h 30 – 15 h 30","ÉPREUVE histoire-géo","x"]]],
+ ["Après le bac blanc","",[["Chaque jour","1 série Mélange (5 min)"],["Dimanche","Mes erreurs jusqu'à 0"],["Objectif","Garder tout en tête jusqu'au vrai bac en juin"]]]
+];
+$("#days").innerHTML=DAYS.map(d=>`<div class="day ${d[1]}"><h3>${esc(d[0])}</h3>${d[2].map(s=>`<div class="slot ${s[2]?"exam":""}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>`).join("");
+start("run");
+
+}
+</script></body></html>
