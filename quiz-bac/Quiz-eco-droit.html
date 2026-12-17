@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz éco-droit</title>
+<meta name="claude:search" content="Quiz infini d'économie-droit pour le bac blanc de Bac Pro commerce : économie, contrat de travail, droit, cas pratiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d45;--bg3:#1a2759;--ink:#eef1fb;--mut:#a9b3d6;--y:#f7e463;--r:#e8452c;--t:#4fc1c6;--line:#24336e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:8px}
+p{margin:.4em 0}
+a{color:var(--y)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:68ch;font-size:17px}
+.tag{display:inline-block;background:var(--r);color:#fff;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;margin-bottom:12px}
+.top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.sub{font:inherit;text-align:left;cursor:pointer;background:var(--bg2);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:14px;min-height:44px}
+.sub b{display:block;font:800 18px "Red Hat Display"}
+.sub span{display:block;font-size:13px;color:var(--mut)}
+.sub i{font-style:normal;display:block;margin-top:6px;font-weight:800;color:var(--y);font-size:14px}
+.sub.on{border-color:var(--y);background:var(--bg3)}
+.sub:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.sub.run{border-color:var(--r)}.sub.run.on{border-color:var(--y)}
+.sub.wide{grid-column:1/-1;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.panel{background:var(--bg2);border-radius:18px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+#qname{font:800 22px "Red Hat Display"}
+#qbest{color:var(--y)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.tr{flex:1 1 200px;height:12px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--y);width:0;transition:width .3s}
+.qz{margin-top:16px}
+.qz p{font-weight:700;margin:0 0 12px;font-size:18px}
+.tagq{font-size:13px;color:var(--t);font-weight:800;margin-bottom:6px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer}
+.opt.good{border-color:#3ecf8e;background:#13402f}
+.opt.bad{border-color:var(--r);background:#4a1a14}
+.expl{display:none;margin-top:10px;font-size:15px;color:var(--mut);background:var(--bg3);border-radius:10px;padding:10px 12px}
+.qz.done .expl{display:block}
+.btn{font:700 16px "Red Hat Text";min-height:44px;padding:10px 18px;border-radius:10px;border:0;cursor:pointer;background:var(--y);color:#0b1433;margin-top:12px}
+.btn.ghost{background:var(--bg3);color:var(--ink)}
+.end{text-align:center}
+.end b{display:block;font:800 32px "Red Hat Display";color:var(--y);margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.day{background:var(--bg2);border-radius:16px;padding:18px;border-top:6px solid var(--t)}
+.day.ex{border-top-color:var(--r)}
+.day h3{font-size:20px;margin-bottom:8px}
+.slot{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.slot b{color:var(--y)}
+.slot.exam b,.slot.exam{color:#ffb3a6}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.why div{background:var(--bg3);border-radius:14px;padding:16px}
+.why b{color:var(--y)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.links a{background:var(--bg3);color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:600;font-size:15px}
+footer{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="in top">
+  <div>
+   <span class="tag">Bac blanc éco-droit · mardi 15 · 13 h 30</span>
+   <h1>Éco-droit : tout ton cours en quiz, à l'infini</h1>
+   <p class="lead">Lance le Marathon : 10 questions d'un thème (économie, travail, droit, cas pratiques), puis le suivant, à l'infini. Ou choisis un thème. Une question ratée revient jusqu'à ce que tu l'aies juste, et elle part dans « Mes erreurs » pour la revoir plus tard. Lis l'explication à chaque erreur : c'est elle qui fait la fiche.</p>
+   <div class="subs" id="subs"></div>
+  </div>
+  <div class="panel" id="quiz">
+   <div class="qhead"><span id="qname">Quiz</span><span id="qbest"></span></div>
+   <div class="prog"><div class="tr"><div class="fill" id="qfill"></div></div><b id="qnum">0 / 10</b></div>
+   <div class="qz" id="qbox"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--bg2)">
+ <div class="in">
+  <h2>Ton plan jusqu'à l'épreuve</h2>
+  <p class="lead">Une « série » = 10 questions jusqu'à tout avoir juste, environ 5 minutes. Les créneaux rouges sont les épreuves.</p>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Pourquoi que des quiz, et la règle d'or</h2>
+  <div class="why">
+   <div><b>Ça marche.</b> Se tester fait mieux retenir que relire : chercher la réponse dans sa tête grave l'info. C'est l'effet de test, un des résultats les plus solides en sciences de l'apprentissage.</div>
+   <div><b>Mais lis chaque explication.</b> Le quiz te montre ce que tu ne sais pas. L'explication en dessous, c'est la fiche. Ne clique pas « suivante » sans l'avoir lue.</div>
+   <div><b>Espace les séries.</b> 3 séries le matin + 3 le soir valent mieux que 6 d'affilée. Le mode « Mes erreurs » fait le rattrapage.</div>
+  </div>
+  <div class="links">
+   <a href="https://claude.ai/artifact/5xTAigEfEiaFJSvrLbwWDT">Fiches éco-droit</a>
+   <a href="https://claude.ai/artifact/QX61wDoTESFzNnqv8ja3fV">QG quiz (après l'épreuve)</a>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">Questions faites à partir de tes cours d'éco-droit (tes photos) et des règles du programme. Ta progression reste sur cet appareil.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=(n,d=2)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d});
+const mk=(t,q,good,bads,e,u="")=>{const g=nf(good)+u;const seen=new Set([g]);const o=[g];for(const b of bads.concat([good*1.1,good*0.9,good+1,good-1])){const s=nf(b)+u;if(o.length<3&&!seen.has(s)&&isFinite(b)&&b>=0){seen.add(s);o.push(s)}}return {t,q,o:sh(o),c:g,e}};
+const ECO=[
+ ["Combien y a-t-il de grands agents économiques ?",["5","3","7"],0,"Ménages, entreprises, banques, administrations publiques, reste du monde."],
+ ["Rôle principal des ménages :",["Consommer","Produire","Prélever les impôts"],0,"Ils achètent des biens et services."],
+ ["Rôle des banques :",["Financer l'économie et accorder des crédits","Fabriquer des biens","Voter les lois"],0,"Elles prêtent de l'argent."],
+ ["Rôle des administrations publiques :",["Services publics et collecte des impôts","Vendre des voitures","Faire des bénéfices"],0,"État, mairies… services non marchands."],
+ ["Le « reste du monde », c'est :",["Les échanges avec les autres pays","Les gens sans emploi","Les banques"],0,"Importations et exportations."],
+ ["Mettre les produits à disposition des clients, c'est :",["La distribution","La production","La consommation"],0,"Ex : un magasin comme Gertrude."],
+ ["Un restaurant qui vend un repas, c'est une production :",["Marchande","Non marchande","Illégale"],0,"Vendue à un prix qui couvre au moins le coût."],
+ ["L'école publique, c'est une production :",["Non marchande","Marchande","Privée"],0,"Gratuite ou presque, financée par les impôts."],
+ ["Un marché, c'est :",["La rencontre de l'offre et de la demande","Un magasin seulement","Une banque"],0,"Il peut être réel ou virtuel (un site internet)."],
+ ["L'offre, c'est :",["Ce que les vendeurs veulent vendre","Ce que les clients veulent acheter","Le prix"],0,"Demande = côté clients."],
+ ["La demande, c'est :",["Ce que les consommateurs veulent acheter","Ce que les vendeurs produisent","Les impôts"],0,"Offre = côté vendeurs."],
+ ["Le marché du travail met en relation :",["Employeurs et personnes qui cherchent un emploi","Clients et magasins","Banques et États"],0,"Les 3 marchés : biens et services, travail, capitaux."],
+ ["Le marché des capitaux concerne :",["L'argent (prêts, placements)","Les capitales des pays","Les vêtements"],0,"Capitaux = argent."],
+ ["La concurrence, c'est :",["Plusieurs entreprises qui proposent des produits proches","Une seule entreprise sur le marché","Un accord entre clients"],0,"Elle pousse à baisser les prix et à innover."],
+ ["Lequel n'est PAS un facteur de la consommation ?",["La météo de la Lune","Le revenu","La publicité"],0,"Facteurs : revenu, prix, goûts et habitudes, publicité, pouvoir d'achat."],
+ ["Le pouvoir d'achat, c'est :",["Ce qu'un ménage peut acheter avec son revenu","Le salaire brut","Le prix d'un produit"],0,"Il dépend du revenu ET des prix."],
+ ["L'inflation, c'est :",["Une hausse générale et durable des prix","Une baisse des salaires","Une hausse d'un seul prix"],0,"Générale = presque tous les prix. Durable = sur du temps."],
+ ["Les prix montent de 5 %, les salaires de 2 %. Le pouvoir d'achat :",["Baisse","Monte","Ne bouge pas"],0,"Les prix montent plus vite que les revenus."],
+ ["Les salaires montent de 4 %, les prix de 1 %. Le pouvoir d'achat :",["Monte","Baisse","Ne bouge pas"],0,"Les revenus montent plus vite que les prix."],
+ ["Lequel n'est PAS un objectif d'une entreprise ?",["Perdre des clients","Faire des bénéfices","Gagner des parts de marché"],0,"Objectifs : bénéfices, CA, fidélisation, parts de marché, développement."],
+ ["Formule du chiffre d'affaires :",["Prix de vente × quantités vendues","Prix d'achat − prix de vente","Bénéfice + impôts"],0,"CA = PV × Q."],
+ ["Les 3 éléments du contrat de travail :",["Travail, salaire, lien de subordination","Travail, vacances, voiture","Salaire, prime, mutuelle"],0,"Subordination = le salarié suit les ordres de l'employeur."],
+ ["CDI veut dire :",["Contrat à durée indéterminée","Contrat de durée immédiate","Contrat d'intérim"],0,"Pas de date de fin, emploi stable."],
+ ["Un contrat pour remplacer une salariée en congé maternité :",["CDD","CDI","Aucun"],0,"Événement précis, emploi temporaire = CDD."],
+ ["Le droit, c'est :",["L'ensemble des règles qui organisent la vie en société","Les conseils des parents","Le règlement d'un jeu"],0,"Il protège, règle les conflits, garantit les libertés, sanctionne."],
+ ["La norme la plus forte en France :",["La Constitution","Un règlement","Une loi"],0,"Puis les traités, puis les lois, puis les règlements."],
+ ["Un client, c'est une personne :",["Physique","Morale","Publique"],0,"Personne physique = un être humain."],
+ ["Une entreprise (société), c'est une personne :",["Morale","Physique","Imaginaire"],0,"Organisation reconnue par le droit."],
+ ["Une association, c'est une personne :",["Morale","Physique","Pénale"],0,"Comme les entreprises et les sociétés."],
+ ["Un contrat, c'est :",["Un accord qui crée des obligations","Une simple promesse sans valeur","Une loi"],0,"Ex : vente, travail, location."],
+ ["Laquelle n'est PAS une condition de validité d'un contrat ?",["Être signé devant la police","Le consentement","La capacité juridique"],0,"Les 3 : consentement, capacité, contenu licite et certain."],
+ ["On force quelqu'un à signer sous la menace. Quelle condition manque ?",["Le consentement","La capacité","Le contenu licite"],0,"Le consentement doit être libre."],
+ ["Un enfant de 8 ans signe l'achat d'une voiture. Quelle condition manque ?",["La capacité juridique","Le consentement","Le prix"],0,"Un mineur n'a pas la capacité de signer ce type de contrat."],
+ ["Un contrat de vente de drogue est :",["Non valable : contenu illicite","Valable s'il est signé","Valable entre amis"],0,"Le contenu doit respecter la loi."],
+ ["Une obligation, c'est :",["Un devoir juridique à respecter","Un conseil","Un cadeau"],0,"Payer, livrer, faire, ne pas faire."],
+ ["Dans une vente, le client a l'obligation de :",["Payer","Livrer","Fabriquer"],0,"Le vendeur, lui, doit livrer."],
+ ["Un salarié qui ne doit pas travailler pour un concurrent, c'est une obligation :",["De ne pas faire","De payer","De livrer"],0,"S'abstenir de faire quelque chose."],
+ ["La garantie légale de conformité protège contre :",["Un produit pas conforme à ce qui était prévu","Un produit qui ne plaît plus","Un vol"],0,"Durée : 2 ans."],
+ ["Une machine à laver tombe en panne à cause d'un défaut caché au départ :",["Garantie des vices cachés","Droit de rétractation","Garantie commerciale"],0,"Défaut caché qui rend le produit inutilisable ou presque."],
+ ["La garantie commerciale est :",["Une garantie en plus, proposée par le vendeur ou la marque","Obligatoire par la loi","La même que la garantie légale"],0,"Elle s'ajoute aux garanties légales."],
+ ["Délai de rétractation pour un achat sur internet :",["14 jours","7 jours","30 jours"],0,"Achat à distance : 14 jours pour changer d'avis."],
+ ["Tu achètes un jean en magasin et il ne te plaît plus. Droit de rétractation ?",["Non, seulement pour les achats à distance","Oui, 14 jours","Oui, 30 jours"],0,"En magasin, un échange est un geste commercial, pas un droit."],
+ ["Léa commande sur internet, change d'avis 10 jours après. Peut-elle se rétracter ?",["Oui, c'est moins de 14 jours","Non, c'est trop tard","Non, jamais sur internet"],0,"10 jours, c'est moins que 14."],
+ ["Responsabilité civile =",["Réparer un dommage","Sanctionner une infraction","Voter une loi"],0,"Souvent avec des dommages et intérêts (de l'argent)."],
+ ["Responsabilité pénale =",["Sanctionner une infraction à la loi","Réparer un dommage","Signer un contrat"],0,"Amende, prison. Ex : escroquerie, fraude."],
+ ["Un vendeur fait tomber le téléphone d'un client par accident :",["Responsabilité civile","Responsabilité pénale","Aucune"],0,"Accident = il doit réparer, pas d'infraction volontaire."],
+ ["Un commerçant trompe volontairement ses clients (fraude) :",["Responsabilité pénale","Responsabilité civile seulement","Aucune"],0,"Infraction à la loi = sanction pénale."],
+ ["Un litige, c'est :",["Un désaccord entre plusieurs personnes","Un contrat","Une garantie"],0,"Ex : un magasin refuse d'appliquer la garantie."],
+ ["Premier réflexe pour régler un litige :",["Trouver un accord à l'amiable","Aller directement au tribunal","Ne rien faire"],0,"Ordre : amiable → médiateur → justice."],
+ ["Le médiateur :",["Aide les deux parties à trouver un accord","Juge et punit","Est l'avocat du client"],0,"Il est neutre. La justice vient en dernier."],
+ ["Méthode du cas pratique, dans l'ordre :",["Faits → question → règle → solution","Solution → faits → règle","Règle → solution seulement"],0,"Toujours appliquer la règle aux faits."]
+];
+
+const ECOGEN=()=>{const p=R(5,60),q=R(2,30)*10,c=p*q;return {q:`Un produit vendu ${p} € en ${q} exemplaires. Chiffre d'affaires ?`,o:sh([nf(c)+" €",nf(p+q)+" €",nf(c*2)+" €"]),c:nf(c)+" €",e:`CA = ${p} × ${q} = ${nf(c)} €.`}};
+const ECOEC=ECO.slice(0,21).concat([
+ ["Les ménages fournissent aux entreprises :",["Leur travail","Des impôts","Des crédits"],0,"En échange, les entreprises leur versent des salaires."],
+ ["Les entreprises versent aux ménages :",["Des salaires","Des impôts","Des subventions"],0,"Salaire = paiement du travail."],
+ ["Les impôts sont versés :",["Aux administrations publiques","Aux banques","Au reste du monde"],0,"Ils financent les services publics."],
+ ["Vendre des produits à l'étranger, c'est :",["Exporter","Importer","Distribuer"],0,"Importer = acheter à l'étranger."],
+ ["Acheter des produits à l'étranger, c'est :",["Importer","Exporter","Produire"],0,"Exporter = vendre à l'étranger."],
+ ["La partie du revenu qu'on ne dépense pas, c'est :",["L'épargne","La consommation","L'inflation"],0,"Revenu = consommation + épargne."],
+ ["Une coupe chez le coiffeur, c'est :",["Un service","Un bien","Un capital"],0,"Bien = objet matériel. Service = prestation, pas un objet."],
+ ["Un jean acheté chez Gertrude, c'est :",["Un bien","Un service","Une épargne"],0,"Objet matériel que tu peux toucher."],
+ ["En général, quand le prix d'un produit monte, la demande :",["Baisse","Monte","Ne bouge jamais"],0,"Plus c'est cher, moins les clients achètent."],
+ ["La demande est plus forte que l'offre. Le prix a tendance à :",["Monter","Baisser","Disparaître"],0,"Produit rare et recherché = plus cher."],
+ ["L'offre est plus forte que la demande. Le prix a tendance à :",["Baisser","Monter","Doubler"],0,"Trop de produits, pas assez d'acheteurs : on baisse les prix (soldes)."],
+ ["Une seule entreprise sur un marché, c'est :",["Un monopole","Une concurrence parfaite","Un oligopole"],0,"Mono = un seul."],
+ ["Formule du bénéfice :",["Chiffre d'affaires − charges","Chiffre d'affaires + charges","Prix × quantité"],0,"Ce qui reste quand on a payé toutes les charges."],
+ ["La part de marché, c'est :",["Les ventes de l'entreprise ÷ les ventes de tout le marché × 100","Le bénéfice ÷ le CA","Le nombre de magasins"],0,"Elle montre le poids de l'entreprise face aux concurrents."],
+ ["Se nourrir, c'est un besoin :",["Primaire (vital)","Secondaire","De luxe"],0,"Besoins primaires = vitaux : manger, dormir, se loger."],
+ ["La publicité influence surtout :",["Les goûts et l'envie d'acheter","Le salaire minimum","Les impôts"],0,"C'est un facteur de la consommation."]
+]);
+const TRAV=ECO.slice(21,24).concat([
+ ["Le salaire minimum en France s'appelle :",["Le SMIC","Le RSA","La TVA"],0,"Salaire minimum interprofessionnel de croissance. Aucun salarié payé en dessous."],
+ ["Durée légale du travail en France :",["35 h par semaine","39 h par semaine","40 h par semaine"],0,"Au-delà : heures supplémentaires, mieux payées."],
+ ["Congés payés par an pour un temps plein :",["5 semaines","2 semaines","8 semaines"],0,"2,5 jours ouvrables par mois travaillé = 30 jours = 5 semaines."],
+ ["La période d'essai sert à :",["Tester si le poste et le salarié conviennent","Payer moins le salarié","Remplacer le contrat"],0,"Pendant l'essai, chacun peut arrêter plus facilement."],
+ ["Ton contrat en alternance, c'est :",["Un contrat d'apprentissage","Un CDI classique","Un contrat d'intérim"],0,"Contrat de travail + formation au lycée ou au CFA."],
+ ["Le CDD doit obligatoirement être :",["Écrit","Oral","Signé chez le notaire"],0,"Sans écrit, il peut être requalifié en CDI."],
+ ["Le lien de subordination permet à l'employeur de :",["Donner des ordres, contrôler et sanctionner","Ne pas payer","Choisir les vacances du salarié à vie"],0,"C'est ce qui fait qu'un contrat est un contrat de travail."],
+ ["Le salarié qui décide de quitter son CDI :",["Démissionne","Est licencié","Est en rupture conventionnelle forcée"],0,"Licenciement = c'est l'employeur qui rompt."],
+ ["C'est l'employeur qui rompt le CDI :",["Licenciement","Démission","Rétractation"],0,"Il doit avoir un motif réel et sérieux."],
+ ["Rupture du CDI d'un commun accord :",["Rupture conventionnelle","Démission","Licenciement"],0,"Les deux sont d'accord pour arrêter."],
+ ["Sur la fiche de paie, salaire brut − cotisations =",["Salaire net","Salaire brut","Prime"],0,"Le net est ce que tu touches vraiment."],
+ ["Obligation principale de l'employeur :",["Fournir le travail et payer le salaire","Offrir des vacances au ski","Loger le salarié"],0,"Le salarié, lui, doit faire le travail avec loyauté."],
+ ["Obligation du salarié :",["Exécuter son travail et être loyal","Choisir son salaire","Ne jamais obéir"],0,"Loyauté : ne pas nuire à l'entreprise."],
+ ["Un contrat de travail temporaire via une agence, c'est :",["L'intérim","Le CDI","L'apprentissage"],0,"L'agence d'intérim emploie, l'entreprise utilise le salarié."],
+ ["Un litige entre un salarié et son employeur va devant :",["Le conseil de prud'hommes","Le tribunal de commerce","Le médiateur de la consommation"],0,"Prud'hommes = tribunal du travail."]
+]);
+const DROIT=ECO.slice(24,40).concat([
+ ["Une loi est votée par :",["Le Parlement","Le maire","Le juge"],0,"Parlement = Assemblée nationale + Sénat."],
+ ["Un règlement (un décret) est pris par :",["Le gouvernement","Le Parlement","Le consommateur"],0,"Il est en dessous de la loi."],
+ ["Ordre des normes, de la plus forte à la moins forte :",["Constitution → traités → lois → règlements","Lois → Constitution → règlements","Règlements → lois → traités"],0,"C'est la pyramide des normes."],
+ ["La personnalité juridique, c'est :",["Pouvoir avoir des droits et des obligations","Avoir un bon caractère","Être majeur"],0,"Personnes physiques et morales l'ont."],
+ ["Âge de la majorité en France :",["18 ans","16 ans","21 ans"],0,"Avant, on est mineur : capacité limitée."],
+ ["Les 3 vices du consentement :",["Erreur, dol, violence","Erreur, retard, prix","Dol, vol, oubli"],0,"Un vice du consentement peut faire annuler le contrat."],
+ ["Le dol, c'est :",["Une tromperie volontaire pour faire signer","Une erreur sans le faire exprès","Un retard de livraison"],0,"Ex : mentir sur l'état d'un produit."],
+ ["Le contrat de vente, c'est :",["Transférer la propriété d'un bien contre un prix","Prêter un bien gratuitement","Louer un bien"],0,"Vendeur : livrer. Acheteur : payer."],
+ ["Obligation du vendeur :",["Livrer le bien conforme","Payer","Acheter"],0,"Et garantir le produit (conformité, vices cachés)."],
+ ["Durée de la garantie légale de conformité pour un produit neuf :",["2 ans","6 mois","10 ans"],0,"Le vendeur doit réparer ou remplacer, sinon rembourser."],
+ ["Garantie légale de conformité : le client peut demander d'abord :",["La réparation ou le remplacement","Des dommages et intérêts doublés","Un avoir obligatoire"],0,"Si c'est impossible : réduction du prix ou remboursement."],
+ ["Vices cachés : délai pour agir :",["2 ans à partir de la découverte du défaut","14 jours après l'achat","1 mois"],0,"Le défaut devait exister avant la vente et être caché."],
+ ["Pour se rétracter d'un achat à distance, le client doit :",["Juste prévenir dans les 14 jours, sans se justifier","Prouver un défaut","Payer une pénalité"],0,"Le vendeur rembourse dans les 14 jours."],
+ ["Les 3 conditions de la responsabilité civile :",["Un dommage, un fait, un lien entre les deux","Un contrat, une signature, un prix","Une amende, une prison, un juge"],0,"Dommage + fait générateur + lien de causalité."],
+ ["Ne pas respecter un contrat engage la responsabilité civile :",["Contractuelle","Pénale","Administrative"],0,"Sans contrat, c'est la responsabilité délictuelle (extracontractuelle)."],
+ ["Un client contre un magasin pour un petit litige civil va devant :",["Le tribunal judiciaire","Le conseil de prud'hommes","La Cour de cassation"],0,"Après avoir essayé l'amiable et la médiation."],
+ ["Un litige entre deux commerçants va devant :",["Le tribunal de commerce","Le conseil de prud'hommes","Le médiateur scolaire"],0,"Tribunal des affaires entre professionnels."],
+ ["Le médiateur de la consommation est, pour le client :",["Gratuit","Payant","Interdit"],0,"Le professionnel doit en proposer un."],
+ ["L'administration qui contrôle les fraudes et protège les consommateurs :",["La DGCCRF","La CAF","Pôle emploi"],0,"Elle contrôle prix, étiquetage, pratiques trompeuses."],
+ ["Mentir dans une pub sur les qualités d'un produit, c'est :",["Une pratique commerciale trompeuse","Une garantie commerciale","Un droit du vendeur"],0,"C'est une infraction : responsabilité pénale."]
+]);
+const CAS=[ECO[40]].concat([
+ ["Inès commande une veste sur internet. 20 jours après, elle veut la renvoyer, elle n'a aucun défaut. Peut-elle ?",["Non, le délai de 14 jours est dépassé","Oui, garantie de conformité","Oui, toujours sur internet"],0,"Faits : achat à distance, 20 jours. Règle : rétractation 14 jours. Solution : trop tard."],
+ ["Karim achète un sweat chez Gertrude. 3 mois après, la couture lâche sans raison. Quelle règle ?",["Garantie légale de conformité : réparation ou remplacement","Droit de rétractation","Aucune, c'est en magasin"],0,"Défaut dans les 2 ans : le vendeur doit agir."],
+ ["Un client signe un contrat parce qu'on le menace. Que risque le contrat ?",["Être annulé : violence, consentement pas libre","Rien, il a signé","Il devient un CDI"],0,"Vice du consentement = nullité du contrat."],
+ ["Un vendeur dit « 100 % cuir » alors qu'il sait que c'est du plastique. Le client a signé. Que peut-il invoquer ?",["Le dol (tromperie volontaire)","La rétractation de 14 jours","La garantie commerciale"],0,"Dol = vice du consentement. En plus : pratique commerciale trompeuse."],
+ ["Un garçon de 14 ans achète seul un scooter à crédit. Le contrat est-il valable ?",["Non, il n'a pas la capacité juridique","Oui, s'il a l'argent","Oui, si le vendeur est d'accord"],0,"Mineur : il ne peut pas faire seul un acte aussi important."],
+ ["Un vendeur fait tomber une étagère sur un client et le blesse, par accident. Qui paie ?",["Le magasin, responsabilité civile (il répond de son salarié)","Personne, c'est un accident","Le client"],0,"Dommage + fait + lien = réparation, des dommages et intérêts."],
+ ["Une cliente glisse sur un sol mouillé sans panneau « attention ». Quelle responsabilité ?",["Civile du magasin","Pénale de la cliente","Aucune"],0,"Le magasin n'a pas assuré la sécurité : il répare le dommage."],
+ ["Un commerçant vend volontairement des faux sacs de marque. Quelle responsabilité ?",["Pénale (contrefaçon)","Civile seulement","Aucune"],0,"Infraction à la loi : amende, voire prison."],
+ ["Un magasin refuse d'appliquer la garantie. Première étape pour le client ?",["Réclamation à l'amiable (courrier)","Tribunal tout de suite","Abandonner"],0,"Amiable → médiateur → justice."],
+ ["Le magasin refuse toujours après le courrier. Étape suivante ?",["Le médiateur de la consommation","Le conseil de prud'hommes","La police"],0,"Gratuit pour le client. Le tribunal en dernier."],
+ ["Un vendeur n'a pas reçu son salaire depuis 2 mois, l'amiable échoue. Où va-t-il ?",["Conseil de prud'hommes","Tribunal de commerce","Médiateur de la consommation"],0,"Litige du travail = prud'hommes."],
+ ["Gertrude embauche un renfort juste pour les fêtes de Noël. Quel contrat ?",["CDD","CDI","Aucun contrat"],0,"Besoin temporaire = CDD, écrit."],
+ ["Une vendeuse est embauchée sans date de fin. Quel contrat ?",["CDI","CDD","Intérim"],0,"Pas de date de fin = durée indéterminée."],
+ ["Un salarié refuse de ranger le stock alors que c'est dans sa fiche de poste. L'employeur peut :",["Le sanctionner (lien de subordination)","Rien faire","Arrêter de le payer à vie"],0,"L'employeur dirige, contrôle, sanctionne."],
+ ["Un salarié de Gertrude travaille en cachette pour un magasin concurrent alors que son contrat l'interdit. Quelle obligation n'a-t-il pas respectée ?",["Ne pas faire (loyauté)","Payer","Livrer"],0,"Obligation de ne pas faire."],
+ ["Les prix montent de 3 % et ton salaire ne bouge pas. Ton pouvoir d'achat :",["Baisse","Monte","Reste pareil"],0,"Même salaire, tout coûte plus cher."],
+ ["Dans un cas pratique, la « question de droit » c'est :",["Le problème reformulé en question juridique","La conclusion","Le résumé des faits"],0,"Ex : « Le client peut-il annuler sa commande ? »"],
+ ["Dans un cas pratique, l'étape « règle », c'est :",["Citer la loi ou la règle qui s'applique","Raconter l'histoire","Donner ton avis"],0,"Puis tu appliques la règle aux faits = solution."],
+ ["Un colis commandé en ligne arrive cassé. Quelle règle protège le client ?",["Garantie légale de conformité","Vices cachés seulement","Aucune"],0,"Produit pas conforme à la commande : le vendeur doit agir. Il peut aussi se rétracter sous 14 jours."],
+ ["Un client achète un pull en magasin et veut l'échanger car la couleur ne lui plaît plus. Le magasin doit-il accepter ?",["Non, sauf geste commercial","Oui, rétractation 14 jours","Oui, garantie de conformité"],0,"Pas de rétractation en magasin. Changer d'avis n'est pas un défaut."]
+]);
+const nb=n=>nf(n,0);
+const EGEN=[
+ ECOGEN,
+ ()=>{const ca=R(20,90)*1000,ch=R(10,ca/1000-5)*1000,b=ca-ch;return {q:`CA = ${nb(ca)} €, charges = ${nb(ch)} €. Bénéfice ?`,o:sh([nb(b)+" €",nb(ca+ch)+" €",nb(ca)+" €"]),c:nb(b)+" €",e:`Bénéfice = CA − charges = ${nb(ca)} − ${nb(ch)} = ${nb(b)} €.`}},
+ ()=>{const t=pick([200,400,500,1000]),v=t*pick([.05,.1,.15,.2,.25,.3])/1,p=Math.round(v/t*100);return {q:`Le marché vend ${nb(t)} 000 jeans. Ta marque en vend ${nb(v)} 000. Part de marché ?`,o:sh([p+" %",(p*2)+" %",(p*3)+" %"]),c:p+" %",e:`${nb(v)} ÷ ${nb(t)} × 100 = ${p} %.`}},
+ ()=>{const p=R(1,6),s=R(0,6);const r=s>p?"Monte":s<p?"Baisse":"Ne bouge pas";return {q:`Les prix montent de ${p} %, les salaires de ${s} %. Le pouvoir d'achat :`,o:sh(["Monte","Baisse","Ne bouge pas"]),c:r,e:`Salaires ${s>p?"plus":s<p?"moins":"aussi"} vite que les prix → ${r.toLowerCase()}.`}}
+];
+
+const S={
+ ec:{n:"Économie",w:"Agents, marché, consommation, entreprise",bank:ECOEC,gen:EGEN,g:2},
+ tr:{n:"Contrat de travail",w:"CDI, CDD, salarié, employeur",bank:TRAV,g:0},
+ dr:{n:"Droit",w:"Contrat, garanties, responsabilité, litiges",bank:DROIT,g:0},
+ cas:{n:"Cas pratiques",w:"Faits → question → règle → solution",bank:CAS,g:0}
+};
+let st={wins:{},miss:{}};
+try{const s=JSON.parse(localStorage.getItem("qgeco")||"null");if(s&&s.wins&&s.miss)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem("qgeco",JSON.stringify(st))}catch(e){}};
+const decks={},gdecks={};
+const fromB=(k,i)=>{const x=S[k].bank[i];return {s:k,i,q:x[0],o:sh(x[1]),c:x[1][x[2]],e:x[3]}};
+const pickB=k=>{if(!decks[k]||!decks[k].length)decks[k]=sh(S[k].bank.map((_,j)=>j));return fromB(k,decks[k].pop())};
+const pickG=k=>{if(!gdecks[k]||!gdecks[k].length)gdecks[k]=sh(S[k].gen.map((_,j)=>j));const g=S[k].gen[gdecks[k].pop()]();return {s:k,q:g.q,o:g.o,c:g.c,e:g.e}};
+const keys=Object.keys(S);
+const missList=()=>Object.keys(st.miss).filter(id=>S[id.split(":")[0]]);
+const draw=m=>{
+ if(m==="run")return draw(runSub());
+ if(m==="err")return sh(missList()).slice(0,10).map(id=>{const [k,i]=id.split(":");return fromB(k,+i)});
+ if(m==="mix")return Array.from({length:10},()=>{const k=pick(keys);return S[k].gen&&Math.random()<.3?pickG(k):pickB(k)});
+ const out=[];for(let i=0;i<S[m].g;i++)out.push(pickG(m));while(out.length<10)out.push(pickB(m));return sh(out);
+};
+let runCycle=[],runIdx=0;const runSub=()=>{if(!runCycle.length)runCycle=sh(keys);return runCycle[runIdx%runCycle.length]};
+let mode="run",queue=[],total=10,errs=0,serie=1,timer=null,cur=null;
+let runK=null;const label=m=>m==="run"?"Marathon · "+S[runK||runSub()].n:m==="mix"?"Mélange éco-droit":m==="err"?"Mes erreurs":S[m].n;
+const subs=()=>{const n=missList().length;$("#subs").innerHTML=`<button type="button" class="sub wide run ${mode==="run"?"on":""}" data-m="run"><span><b>Marathon : tout, à l'infini</b>10 questions d'un thème, puis le suivant, les 4 thèmes à tour de rôle</span><i>${st.wins.run||0} série${(st.wins.run||0)>1?"s":""}</i></button>`+keys.map(k=>`<button type="button" class="sub ${mode===k?"on":""}" data-m="${k}"><b>${esc(S[k].n)}</b><span>${esc(S[k].w)} · ${S[k].bank.length}${S[k].gen?" questions + calculs":" questions"}</span><i>${st.wins[k]||0} série${(st.wins[k]||0)>1?"s":""} validée${(st.wins[k]||0)>1?"s":""}</i></button>`).join("")+`<button type="button" class="sub wide ${mode==="mix"?"on":""}" data-m="mix"><span><b>Mélange</b>Tout l'éco-droit au hasard</span><i>${st.wins.mix||0} validée${(st.wins.mix||0)>1?"s":""}</i></button><button type="button" class="sub wide ${mode==="err"?"on":""}" data-m="err"><span><b>Mes erreurs</b>Seulement les questions que tu as déjà ratées</span><i>${n} à revoir</i></button>`};
+const head=()=>{const d=total-queue.length;$("#qname").textContent=label(mode);$("#qbest").textContent=`Série ${serie} · ${errs} erreur${errs>1?"s":""}`;$("#qnum").textContent=`${d} / ${total} justes`;$("#qfill").style.width=(total?d/total*100:0)+"%"};
+const start=m=>{clearInterval(timer);mode=m;serie=1;if(m==="run"){runCycle=sh(keys);runIdx=0}newSerie()};
+const newSerie=()=>{clearInterval(timer);runK=mode==="run"?runSub():null;queue=draw(mode);total=queue.length;errs=0;subs();
+ if(!queue.length){head();$("#qbox").className="qz end";$("#qbox").innerHTML=`<b>Aucune erreur à revoir</b><p>Fais des séries : chaque question ratée arrive ici.</p>`;return}
+ showQ()};
+const showQ=()=>{head();if(!queue.length)return endSerie();cur=queue[0];$("#qbox").className="qz";$("#qbox").innerHTML=`<div class="tagq">${esc(S[cur.s].n)}</div><p>${esc(cur.q)}</p><div class="opts">${cur.o.map(o=>`<button type="button" class="opt">${esc(o)}</button>`).join("")}</div><div class="expl">${esc(cur.e)}</div><button type="button" class="btn" id="nx" hidden>Question suivante</button>`};
+const endSerie=()=>{if(mode==="run"){const k=runSub();st.wins[k]=(st.wins[k]||0)+1;runIdx++;if(runIdx%runCycle.length===0)runCycle=sh(keys)}st.wins[mode]=(st.wins[mode]||0)+1;save();subs();head();
+ const left=missList().length;let n=6;
+ $("#qbox").className="qz end";
+ $("#qbox").innerHTML=`<b>Série ${serie} validée</b>${mode==="run"?`<p>Prochain thème : <strong>${esc(S[runSub()].n)}</strong></p>`:""}<p>${errs?errs+" erreur"+(errs>1?"s":"")+" corrigée"+(errs>1?"s":"")+". La prochaine, vise zéro.":"Zéro erreur du premier coup."}</p>${mode==="err"?`<p>${left} erreur${left>1?"s":""} encore à revoir.</p>`:""}<p>Nouvelle série dans <span id="cd">${n}</span> s</p><button type="button" class="btn" id="go">Lancer maintenant</button> <button type="button" class="btn ghost" id="stop">Pause</button>`;
+ timer=setInterval(()=>{n--;const c=$("#cd");if(c)c.textContent=n;if(n<=0){serie++;newSerie()}},1000)};
+$("#subs").addEventListener("click",e=>{const b=e.target.closest(".sub");if(b){start(b.dataset.m);if(innerWidth<900)$("#quiz").scrollIntoView()}});
+$("#qbox").addEventListener("click",e=>{
+ if(e.target.id==="go"){serie++;newSerie();return}
+ if(e.target.id==="stop"){clearInterval(timer);e.target.closest(".end").querySelector("p:last-of-type").textContent="En pause.";return}
+ if(e.target.id==="nx"){showQ();return}
+ const b=e.target.closest(".opt");if(!b||$("#qbox").classList.contains("done"))return;
+ $("#qbox").classList.add("done");
+ const ok=b.textContent===cur.c;
+ $("#qbox").querySelectorAll(".opt").forEach(x=>{if(x.textContent===cur.c)x.classList.add("good")});
+ queue.shift();
+ const id=cur.i!==undefined?cur.s+":"+cur.i:null;
+ if(!ok){b.classList.add("bad");errs++;if(id)st.miss[id]=1;cur.o=sh(cur.o);queue.push(cur)}
+ else if(mode==="err"&&id&&!queue.includes(cur)){delete st.miss[id]}
+ save();head();const nx=$("#nx");nx.hidden=false;nx.textContent=ok?"Question suivante":"Compris, suivante (elle reviendra)";nx.focus();
+});
+const DAYS=[
+ ["Maintenant → 12 h","",[["1","Marathon : 4 séries (1 par thème)"],["2","Cas pratiques : 2 séries"],["3","Mes erreurs jusqu'à 0"]]],
+ ["12 h – 13 h","",[["Mange","Vrai repas, pas que du sucre"],["12 h 45","Mes erreurs : 1 série, puis tu ranges le téléphone"]]],
+ ["13 h 30 – 15 h 30","ex",[["ÉPREUVE","Éco-droit · salle 408 bis","x"],["Cas pratique","Faits → question → règle → solution"]]],
+ ["Après 15 h 30","",[["Retour","QG quiz : E2, histoire-géo, maths"]]]
+];
+$("#days").innerHTML=DAYS.map(d=>`<div class="day ${d[1]}"><h3>${esc(d[0])}</h3>${d[2].map(s=>`<div class="slot ${s[2]?"exam":""}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>`).join("");
+start("run");
+
+}
+</script></body></html>

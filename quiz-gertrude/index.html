@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz entretien vendeuse Gertrude</title>
+<meta name="claude:search" content="Quiz infini pour préparer un entretien de vendeuse chez Gertrude : marque, KPI de vente, techniques de vente, relation client, merchandising, questions d entretien.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d45;--bg3:#1a2759;--ink:#eef1fb;--mut:#a9b3d6;--y:#f7e463;--r:#e8452c;--t:#4fc1c6;--line:#24336e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:8px}
+p{margin:.4em 0}
+a{color:var(--y)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:68ch;font-size:17px}
+.tag{display:inline-block;background:var(--r);color:#fff;font-weight:800;padding:4px 10px;border-radius:6px;font-size:14px;margin-bottom:12px}
+.top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.sub{font:inherit;text-align:left;cursor:pointer;background:var(--bg2);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:14px;min-height:44px}
+.sub b{display:block;font:800 18px "Red Hat Display"}
+.sub span{display:block;font-size:13px;color:var(--mut)}
+.sub i{font-style:normal;display:block;margin-top:6px;font-weight:800;color:var(--y);font-size:14px}
+.sub.on{border-color:var(--y);background:var(--bg3)}
+.sub:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.sub.run{border-color:var(--r)}.sub.run.on{border-color:var(--y)}
+.sub.wide{grid-column:1/-1;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.panel{background:var(--bg2);border-radius:18px;padding:clamp(16px,2.5vw,24px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+#qname{font:800 22px "Red Hat Display"}
+#qbest{color:var(--y)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.tr{flex:1 1 200px;height:12px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--y);width:0;transition:width .3s}
+.qz{margin-top:16px}
+.qz p{font-weight:700;margin:0 0 12px;font-size:18px}
+.tagq{font-size:13px;color:var(--t);font-weight:800;margin-bottom:6px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer}
+.opt.good{border-color:#3ecf8e;background:#13402f}
+.opt.bad{border-color:var(--r);background:#4a1a14}
+.expl{display:none;margin-top:10px;font-size:15px;color:var(--mut);background:var(--bg3);border-radius:10px;padding:10px 12px}
+.qz.done .expl{display:block}
+.btn{font:700 16px "Red Hat Text";min-height:44px;padding:10px 18px;border-radius:10px;border:0;cursor:pointer;background:var(--y);color:#0b1433;margin-top:12px}
+.btn.ghost{background:var(--bg3);color:var(--ink)}
+.end{text-align:center}
+.end b{display:block;font:800 32px "Red Hat Display";color:var(--y);margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.day{background:var(--bg2);border-radius:16px;padding:18px;border-top:6px solid var(--t)}
+.day.ex{border-top-color:var(--r)}
+.day h3{font-size:20px;margin-bottom:8px}
+.slot{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.slot b{color:var(--y)}
+.slot.exam b,.slot.exam{color:#ffb3a6}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.why div{background:var(--bg3);border-radius:14px;padding:16px}
+.why b{color:var(--y)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.links a{background:var(--bg3);color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:600;font-size:15px}
+footer{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="in top">
+  <div>
+   <span class="tag">Préparation entretien · vendeuse chez Gertrude</span>
+   <h1>Ton entretien chez Gertrude, en quiz à l'infini</h1>
+   <p class="lead">Lance le Marathon : 10 questions d'un thème (la marque, les KPI, la vente, la relation client, la boutique, l'entretien), puis le suivant, à l'infini. Ou choisis un thème. Une question ratée revient jusqu'à ce que tu l'aies juste, et elle part dans « Mes erreurs » pour la revoir plus tard. Lis l'explication à chaque erreur : c'est elle qui fait la fiche.</p>
+   <div class="subs" id="subs"></div>
+  </div>
+  <div class="panel" id="quiz">
+   <div class="qhead"><span id="qname">Quiz</span><span id="qbest"></span></div>
+   <div class="prog"><div class="tr"><div class="fill" id="qfill"></div></div><b id="qnum">0 / 10</b></div>
+   <div class="qz" id="qbox"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--bg2)">
+ <div class="in">
+  <h2>Ton plan jusqu'à l'entretien</h2>
+  <p class="lead">Une « série » = 10 questions jusqu'à tout avoir juste, environ 5 minutes. Le jour en rouge, c'est l'entretien.</p>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Pourquoi que des quiz, et la règle d'or</h2>
+  <div class="why">
+   <div><b>Ça marche.</b> Se tester fait mieux retenir que relire : chercher la réponse dans sa tête grave l'info. C'est l'effet de test, un des résultats les plus solides en sciences de l'apprentissage.</div>
+   <div><b>Mais lis chaque explication.</b> Le quiz te montre ce que tu ne sais pas. L'explication en dessous, c'est la fiche. Ne clique pas « suivante » sans l'avoir lue.</div>
+   <div><b>Espace les séries.</b> 3 séries le matin + 3 le soir valent mieux que 6 d'affilée. Le mode « Mes erreurs » fait le rattrapage.</div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">Questions faites à partir des infos sur la boutique Gertrude rue Paradis et des bases du métier de vendeur en prêt-à-porter. Vérifie les horaires et infos récentes sur le site de la marque. Ta progression reste sur cet appareil.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=(n,d=2)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d});
+const mk=(t,q,good,bads,e,u="")=>{const g=nf(good)+u;const seen=new Set([g]);const o=[g];for(const b of bads.concat([good*1.1,good*0.9,good+1,good-1])){const s=nf(b)+u;if(o.length<3&&!seen.has(s)&&isFinite(b)&&b>=0){seen.add(s);o.push(s)}}return {t,q,o:sh(o),c:g,e}};
+const GT=[
+ ["Gertrude, c'est :",["Une marque marseillaise indépendante, créée par un couple","Une filiale d'un grand groupe de luxe","Une franchise américaine"],0,"À dire en entretien : « une marque née à Marseille, indépendante ». Ça montre que tu t'es renseignée."],
+ ["Gertrude a été créée en :",["2008","1995","2019"],0,"Plus de 15 ans d'existence et une marque en pleine croissance."],
+ ["Gertrude vend surtout :",["Du sportswear (doudounes, vestes, sweats, casquettes)","Des costumes de soirée","Des chaussures de running"],0,"Le style : sportswear chic, qui va de plus en plus vers la mode."],
+ ["Un produit phare de Gertrude :",["La casquette","La cravate","Le maillot de bain"],0,"Cite-le en entretien : ça prouve que tu connais la marque."],
+ ["La boutique de Marseille centre se trouve :",["Rue Paradis","Sur la Canebière","Au Prado"],0,"42 rue Paradis, une rue de boutiques mode premium."],
+ ["Les boutiques appartiennent à la marque elle-même. C'est :",["Un réseau de succursales","Un réseau de franchises","Un groupement d'indépendants"],0,"Succursale : la marque possède la boutique, l'équipe est salariée de la marque."],
+ ["Gertrude se positionne :",["Premium, image mode et qualité","Discount, petits prix","Luxe très haut de gamme"],0,"Premium = plus cher que la moyenne, justifié par la qualité, l'image et le conseil."],
+ ["Concurrents de Gertrude dans le quartier :",["Lacoste, Ralph Lauren, Sandro, Maje","Kiabi, Primark","Decathlon, Intersport"],0,"Marques premium. Gertrude est challenger face à eux."],
+ ["Gertrude vend sur :",["Boutiques + site e-commerce + Instagram","Boutiques seulement","Amazon seulement"],0,"C'est de l'omnicanal : plusieurs canaux reliés."],
+ ["Ce qui fait revenir les clients chez Gertrude, d'abord :",["Le conseil personnalisé et le service après-vente","Les soldes permanentes","Les publicités TV"],0,"La vendeuse est au cœur de la fidélisation. Dis-le en entretien."],
+ ["Horaires habituels de la boutique rue Paradis :",["Lundi au samedi, 10 h – 19 h","7 jours sur 7, 8 h – 22 h","Mardi au dimanche, 14 h – 20 h"],0,"Plus des dimanches d'ouverture en décembre. Montre que tu es disponible le samedi."],
+ ["La clientèle de la boutique du centre-ville :",["Clients du quartier, actifs, touristes, amateurs de mode","Surtout des enfants","Uniquement des professionnels"],0,"Zone de chalandise surtout à pied, centre-ville."],
+ ["Une force de Gertrude :",["Image premium et bel emplacement","Prix les plus bas du marché","Aucune présence en ligne"],0,"Force = interne et positif."],
+ ["Une menace pour Gertrude :",["Les concurrents premium et l'achat en ligne","Ses propres vendeurs","Son logo"],0,"Menace = externe et négatif. Aussi : ventes très saisonnières (hiver = doudounes)."],
+ ["Pourquoi Gertrude vend beaucoup en hiver ?",["Doudounes et vestes, produits forts et plus chers","Parce que les magasins ferment l'été","Grâce aux maillots de bain"],0,"Saisonnalité : Q4 (octobre à décembre) avec les fêtes = gros chiffre."],
+ ["La meilleure réponse à « Pourquoi Gertrude ? » :",["« J'aime le style sportswear chic de la marque, et le fait qu'elle soit marseillaise et mise sur le conseil »","« Parce que c'est près de chez moi »","« J'ai besoin d'argent »"],0,"Parle de la marque, de ses valeurs et de ce que TU apportes."],
+ ["Avant l'entretien, sur Gertrude, il faut :",["Aller voir la boutique, le site et l'Instagram","Ne rien regarder pour rester naturelle","Lire seulement les avis négatifs"],0,"Note 2 produits que tu aimes et pourquoi : tu les cites en entretien."],
+ ["Comment s'habiller pour l'entretien chez Gertrude ?",["Tenue soignée dans le style de la marque (sportswear chic)","Costume-cravate très formel","Jogging de sport"],0,"Montre que tu comprends l'univers de la marque. Pas de logos concurrents visibles."]
+];
+const KPI=[
+ ["Le chiffre d'affaires (CA), c'est :",["Le total des ventes","Le bénéfice","Le salaire de l'équipe"],0,"CA = somme de toutes les ventes sur une période."],
+ ["Le panier moyen (PM) se calcule :",["CA ÷ nombre de tickets","CA ÷ nombre de visiteurs","Nombre d'articles ÷ nombre de tickets"],0,"Ce qu'un client dépense en moyenne par passage en caisse."],
+ ["Le taux de transformation (TT) se calcule :",["Nombre de tickets ÷ nombre de visiteurs × 100","CA ÷ visiteurs","Visiteurs ÷ tickets"],0,"Sur 100 personnes qui entrent, combien achètent."],
+ ["L'indice de vente (IV), aussi appelé UPT, c'est :",["Nombre d'articles vendus ÷ nombre de tickets","CA ÷ tickets","Tickets ÷ visiteurs"],0,"Combien d'articles par client. Il monte avec la vente additionnelle."],
+ ["Le prix moyen article (PMA) :",["CA ÷ nombre d'articles vendus","CA ÷ tickets","Articles ÷ tickets"],0,"Il monte quand on vend des produits plus chers (montée en gamme)."],
+ ["La formule clé du CA d'une boutique :",["Visiteurs × taux de transformation × panier moyen","Visiteurs + tickets + articles","Panier moyen − visiteurs"],0,"Pour faire monter le CA : plus de visiteurs, plus d'acheteurs, ou des paniers plus gros."],
+ ["En tant que vendeuse, quels KPI tu fais monter directement ?",["Taux de transformation, panier moyen, indice de vente","Le loyer et l'électricité","Le nombre de passants dans la rue"],0,"La vendeuse transforme, conseille un 2e article, propose mieux."],
+ ["Pour faire monter l'indice de vente :",["Proposer un article complémentaire (casquette avec la veste)","Baisser tous les prix","Laisser le client seul"],0,"Vente additionnelle = article en plus, lié au premier."],
+ ["Pour faire monter le panier moyen :",["Vente additionnelle et montée en gamme","Faire moins de tickets","Ouvrir plus tard"],0,"Montée en gamme = proposer un modèle supérieur."],
+ ["Pour faire monter le taux de transformation :",["Accueillir chaque client et découvrir son besoin","Attendre en caisse","Ne parler qu'aux clients pressés"],0,"Un client accueilli et conseillé achète beaucoup plus souvent."],
+ ["Le taux d'atteinte de l'objectif :",["Réalisé ÷ objectif × 100","Objectif − réalisé","Réalisé × objectif"],0,"100 % = objectif atteint. Au-dessus = dépassé."],
+ ["L'évolution par rapport à l'an dernier (N vs N−1) :",["(N − N−1) ÷ N−1 × 100","N ÷ N−1","(N−1 − N) × 100"],0,"Ex : 110 000 € contre 100 000 € → +10 %."],
+ ["Le coefficient multiplicateur :",["Prix de vente TTC ÷ prix d'achat HT","Prix d'achat ÷ prix de vente","Marge × TVA"],0,"Ex : achat 20 € HT, vente 60 € TTC → coefficient 3."],
+ ["La marge brute d'un article :",["Prix de vente HT − prix d'achat HT","Prix de vente TTC − TVA","Prix d'achat − remise"],0,"Ce que gagne la boutique sur l'article, avant les autres frais."],
+ ["Le taux de marque se calcule sur :",["Le prix de vente HT","Le prix d'achat HT","Le prix TTC"],0,"Taux de marque = marge ÷ PV HT × 100. Taux de marge = marge ÷ PA HT × 100."],
+ ["TVA normale en France sur les vêtements :",["20 %","5,5 %","10 %"],0,"Prix TTC = prix HT × 1,2."],
+ ["La démarque inconnue, c'est :",["Les pertes de stock non expliquées (vols, erreurs, casse)","Une remise pendant les soldes","Une marque inconnue"],0,"Démarque connue = articles abîmés ou retirés, enregistrés."],
+ ["Le NPS mesure :",["La probabilité que le client recommande la marque","Le nombre de produits en stock","Le salaire moyen"],0,"Note de 0 à 10. NPS = % promoteurs (9-10) − % détracteurs (0-6)."],
+ ["Un client met 8 au NPS. Il est :",["Passif","Promoteur","Détracteur"],0,"7-8 = passifs, ils ne comptent pas dans le calcul."],
+ ["Le taux de fidélisation :",["Part des clients qui reviennent acheter","Part des clients qui entrent","Part des articles soldés"],0,"Fidéliser coûte moins cher que trouver un nouveau client."],
+ ["Le taux d'écoulement (sell-through) :",["Quantité vendue ÷ quantité reçue × 100","CA ÷ stock","Stock ÷ ventes"],0,"Il montre si un produit se vend bien sur la saison."],
+ ["Le compteur à l'entrée de la boutique sert à calculer :",["Le taux de transformation","La TVA","Le salaire"],0,"Il compte les visiteurs."],
+ ["Ta journée : 40 visiteurs, 12 tickets. Bonne réaction ?",["Chercher à mieux accueillir et découvrir les besoins pour transformer plus","Rien, c'est le hasard","Baisser les prix"],0,"TT = 30 %. La vendeuse agit sur l'accueil et le conseil."],
+ ["En entretien, citer les KPI montre :",["Que tu comprends que vendre se mesure et que tu vises des résultats","Que tu veux devenir comptable","Rien d'utile"],0,"Phrase type : « Je sais que le panier moyen et le taux de transformation sont suivis, et je veux les faire monter. »"]
+];
+const VTE=[
+ ["Les étapes de la vente, dans l'ordre :",["Accueil → découverte → argumentation → objections → conclusion → prise de congé","Argumentation → accueil → encaissement","Découverte → prix → au revoir"],0,"À connaître par cœur : c'est la question classique d'entretien vendeur."],
+ ["Un bon accueil, c'est :",["Sourire, contact visuel, « Bonjour » dans les secondes qui suivent l'entrée","Attendre que le client parle","Se jeter sur le client avec le prix"],0,"Le client doit se sentir vu, sans pression."],
+ ["Phrase à éviter à l'accueil :",["« Je peux vous aider ? »","« Bonjour, bienvenue chez Gertrude »","« Vous cherchez une pièce pour une occasion particulière ? »"],0,"Réponse automatique : « Non, je regarde ». Préfère une question ouverte."],
+ ["La découverte sert à :",["Comprendre le besoin, les goûts, le budget, l'usage","Annoncer les promotions","Encaisser plus vite"],0,"On écoute plus qu'on ne parle."],
+ ["Une question ouverte :",["« Pour quelle occasion vous la porterez ? »","« Vous aimez le noir ? »","« C'est pour vous ? »"],0,"Question ouverte = le client ne peut pas répondre juste oui ou non."],
+ ["Reformuler, c'est :",["Répéter le besoin du client avec ses mots pour vérifier","Changer de sujet","Corriger le client"],0,"« Si je comprends bien, vous voulez une veste chaude mais légère pour la ville ? »"],
+ ["SONCAS, ce sont :",["6 motivations d'achat : sécurité, orgueil, nouveauté, confort, argent, sympathie","6 étapes de la vente","6 produits phares"],0,"On repère la motivation du client pour choisir ses arguments."],
+ ["Un client qui veut « la nouvelle collection, celle que personne n'a encore » est motivé par :",["La nouveauté (et l'orgueil)","L'argent","La sécurité"],0,"Arguments : « Elle vient d'arriver », « Série limitée »."],
+ ["Un client qui demande la garantie et la solidité est motivé par :",["La sécurité","La sympathie","La nouveauté"],0,"Arguments : qualité des matières, SAV, retouches."],
+ ["La méthode CAP pour argumenter :",["Caractéristique → Avantage → Preuve","Client → Achat → Paiement","Couleur → Article → Prix"],0,"« Doublure en duvet (C), vous aurez chaud sans être lourd (A), touchez le poids (P). »"],
+ ["Un bon argument parle :",["Du bénéfice pour le client","Seulement de la technique","Du stock de la boutique"],0,"Le client achète ce que le produit lui apporte."],
+ ["Une objection, c'est :",["Un frein du client (prix, taille, hésitation)","Une insulte","Une fin de vente"],0,"Une objection = un client intéressé qui a besoin d'être rassuré."],
+ ["Face à « C'est trop cher », la bonne réaction :",["Accepter, puis justifier la valeur (qualité, durée, style)","Baisser le prix tout de suite","Dire « Les autres sont plus chers »"],0,"Méthode : « Je comprends. C'est une pièce qui va durer plusieurs hivers… »"],
+ ["La méthode de l'écho face à une objection :",["Reprendre l'objection en question pour la faire préciser","Ignorer l'objection","Répondre par une autre objection"],0,"« Trop cher ? Par rapport à quoi ? »"],
+ ["« Je vais réfléchir » : bonne réaction ?",["Demander ce qui le fait hésiter, sans pression","Le laisser partir sans rien dire","Insister lourdement"],0,"Souvent, il reste un frein à lever (taille, couleur, prix)."],
+ ["Conclure la vente, c'est :",["Aider le client à se décider (« On part sur la noire ? »)","Attendre qu'il aille seul en caisse","Lui demander de revenir demain"],0,"Question alternative : 2 choix positifs."],
+ ["La vente additionnelle, c'est :",["Proposer un article en plus lié au premier","Vendre 2 fois le même article","Vendre en ligne"],0,"Ex : bonnet ou casquette avec la doudoune. Fait monter l'IV."],
+ ["La vente complémentaire se propose plutôt :",["Une fois le premier achat décidé","Avant de dire bonjour","Jamais"],0,"Le client est en confiance et a déjà dit oui."],
+ ["La montée en gamme, c'est :",["Proposer un modèle supérieur, plus cher et mieux adapté","Monter au rayon du haut","Baisser le prix"],0,"Toujours justifier par un vrai plus pour le client."],
+ ["Une cliente essaie une veste trop grande. Tu :",["Proposes la taille en dessous et l'accompagnes en cabine","Dis que ça lui va très bien","La laisses chercher seule"],0,"Honnêteté = confiance = fidélisation."],
+ ["La prise de congé :",["Remercier, rappeler le SAV ou les retouches, dire au revoir avec le sourire","Tourner le dos dès l'encaissement","Ne rien dire"],0,"Dernière impression = elle donne envie de revenir."],
+ ["Deux clients entrent pendant que tu conseilles quelqu'un. Tu :",["Les salues d'un regard ou d'un « Bonjour, je suis à vous dans un instant »","Les ignores","Abandonnes ton client"],0,"Personne ne doit se sentir invisible."],
+ ["Un client « je regarde seulement ». Tu :",["Le laisses découvrir puis reviens au bon moment avec une info utile","Le suis partout","Ne lui parles plus jamais"],0,"Ex : « Cette doudoune vient d'arriver, elle existe aussi en vert. »"],
+ ["Le langage à éviter devant un client :",["« Pas de souci », « Pas de problème », le tutoiement","« Avec plaisir »","« Bien sûr »"],0,"Préférer des formules positives et le vouvoiement."]
+];
+const CLI=[
+ ["Fidéliser un client, c'est :",["Le faire revenir et racheter dans la durée","Lui vendre une seule fois","Le faire entrer dans la boutique"],0,"Un client fidèle coûte moins cher qu'un nouveau."],
+ ["Un client satisfait est-il forcément fidèle ?",["Non, il peut aller ailleurs la prochaine fois","Oui, toujours","Seulement s'il a payé cher"],0,"Il faut créer un lien : conseil, suivi, service."],
+ ["Créer une fiche client sert à :",["Mieux le conseiller, le prévenir des nouveautés, suivre ses achats","Le surveiller","Rien"],0,"Avec son accord (RGPD : il doit être d'accord et peut demander la suppression)."],
+ ["Le RGPD impose, pour l'e-mail d'un client :",["Son accord pour recevoir des messages commerciaux","Rien du tout","De l'afficher en vitrine"],0,"Règlement sur la protection des données personnelles."],
+ ["Un client vient se plaindre d'un défaut. Première étape :",["Écouter sans couper et s'excuser pour la gêne","Dire que c'est sa faute","Appeler la police"],0,"Méthode : écouter → reformuler → proposer une solution → suivre."],
+ ["Face à un client énervé :",["Rester calme, écouter, reformuler, proposer une solution","Hausser le ton","Lui dire de revenir quand il sera calme"],0,"On ne prend pas la colère pour soi."],
+ ["Une réclamation bien traitée :",["Peut rendre le client encore plus fidèle","Fait toujours perdre le client","N'a aucun effet"],0,"Le client se souvient de la façon dont on a réglé le problème."],
+ ["Le SAV, c'est :",["Le service après-vente (retouches, réparations, échanges)","Le salaire après vente","La saison d'automne-hiver"],0,"Chez Gertrude, le SAV fait partie de l'image premium."],
+ ["La garantie légale de conformité pour un vêtement neuf :",["2 ans","15 jours","Aucune"],0,"Le vendeur doit réparer ou remplacer un article défectueux."],
+ ["Un client veut échanger un pull qui ne lui plaît plus, acheté en boutique :",["Possible selon la politique de la marque (geste commercial), pas une obligation","Obligatoire par la loi, 14 jours","Interdit"],0,"Les 14 jours de rétractation, c'est pour les achats en ligne."],
+ ["L'omnicanal, c'est :",["Le client passe d'un canal à l'autre sans rupture (site, boutique, Instagram)","Vendre seulement en boutique","Avoir plusieurs caisses"],0,"Ex : il voit sur Instagram, essaie en boutique, achète sur le site."],
+ ["Le click & collect :",["Commander en ligne et retirer en boutique","Payer sans contact","Faire un essayage à domicile"],0,"Bonne occasion de vente additionnelle au moment du retrait."],
+ ["Un client demande une taille absente en boutique. Tu :",["Vérifies le stock des autres boutiques ou du site et proposes une solution","Dis « On n'a plus » et c'est tout","Lui vends une autre taille"],0,"On ne laisse jamais partir un client sans solution."],
+ ["Un client étranger qui parle anglais :",["Tu l'accueilles en anglais simple, avec le sourire","Tu l'ignores","Tu appelles un collègue sans essayer"],0,"Rue Paradis, il y a des touristes : un plus à dire en entretien si tu parles anglais."],
+ ["Instagram pour une vendeuse Gertrude :",["Connaître les posts et nouveautés pour en parler aux clients","Ne jamais regarder","Poster ses avis sur les clients"],0,"Beaucoup de clients viennent après avoir vu un produit en ligne."],
+ ["Une cliente fidèle revient. Tu :",["La reconnais, l'appelles par son nom si tu le connais, lui montres les nouveautés à son goût","La traites comme une inconnue","Lui demandes sa carte d'identité"],0,"La reconnaissance crée le lien."]
+];
+const MAG=[
+ ["Le merchandising, c'est :",["Présenter les produits pour donner envie et faire vendre","Faire la comptabilité","Recruter"],0,"Bon produit, bon endroit, bon moment, bonne quantité, bon prix, bonne information."],
+ ["La vitrine sert à :",["Attirer et faire entrer les passants","Stocker les cartons","Cacher la boutique"],0,"Elle change souvent : nouveautés, saison, fêtes."],
+ ["Le facing, c'est :",["Mettre les produits bien alignés, face au client","Une crème pour le visage","Une réduction"],0,"Rayons rangés = image premium."],
+ ["Le réassort :",["Remettre en rayon les produits vendus","Faire les soldes","Fermer la boutique"],0,"Un rayon vide = vente perdue."],
+ ["Une zone chaude dans une boutique :",["Une zone où passent beaucoup de clients","Une zone près du chauffage","La réserve"],0,"Zone froide = peu de passage : on y met des produits d'appel pour attirer."],
+ ["Les produits nouveaux se placent plutôt :",["À l'entrée, bien visibles","Au fond de la réserve","Sous la caisse"],0,"L'entrée est la zone la plus vue."],
+ ["Le rangement par taille sur un portant :",["Du plus petit au plus grand (XS → XL)","Au hasard","Du plus cher au moins cher"],0,"Le client trouve vite sa taille."],
+ ["L'affichage des prix en boutique est :",["Obligatoire, lisible, TTC","Facultatif","Seulement sur demande"],0,"Règle de protection du consommateur."],
+ ["L'inventaire, c'est :",["Compter tout le stock pour comparer avec l'informatique","Faire la vitrine","Fermer la caisse"],0,"La différence révèle la démarque inconnue."],
+ ["Pour limiter les vols :",["Accueillir chaque client, surveiller les cabines, antivols sur les articles","Fermer les cabines","Accuser les clients"],0,"Un client accueilli vole moins : l'accueil protège aussi."],
+ ["La réception de marchandises :",["Vérifier quantités et état par rapport au bon de livraison","Ranger sans regarder","Refuser tous les colis"],0,"Toute erreur doit être signalée tout de suite."],
+ ["L'ouverture de la boutique comprend :",["Lumières, musique, fond de caisse, rayons rangés, vitrine propre","Juste ouvrir la porte","Faire l'inventaire"],0,"Tout doit être prêt quand le premier client entre."],
+ ["La clôture de caisse :",["Compter l'argent et comparer avec les ventes enregistrées","Fermer le tiroir","Partir"],0,"Un écart doit être expliqué."],
+ ["Les cabines d'essayage doivent être :",["Rangées et vides entre chaque client","Pleines de vêtements","Fermées à clé"],0,"Un article oublié en cabine = vente perdue ou vol possible."],
+ ["Un rayon de doudounes en désordre un samedi :",["Tu ranges entre deux clients, mais le client passe toujours avant","Tu ranges et ignores les clients","Tu laisses comme ça"],0,"Priorité au client, puis la tenue du magasin."],
+ ["Les soldes en France :",["2 périodes par an, dates fixées par l'État","Quand la boutique veut","Une fois tous les 5 ans"],0,"Hiver (janvier) et été (juin-juillet)."]
+];
+const ENT=[
+ ["« Présentez-vous » : la bonne structure :",["Qui je suis → mon parcours/expériences → pourquoi ce poste, en 1 à 2 minutes","Toute ma vie depuis la naissance","Mon nom et c'est tout"],0,"Prépare-la à l'avance et entraîne-toi à voix haute."],
+ ["« Pourquoi vous ? » : la bonne réponse :",["Tes qualités + une preuve concrète + le lien avec le poste","« Je ne sais pas »","« Parce que j'ai besoin de ce job »"],0,"Ex : « Je suis souriante et à l'écoute : au lycée, en stage, j'ai… »"],
+ ["La méthode STAR pour raconter une expérience :",["Situation → Tâche → Action → Résultat","Sourire → Talent → Ambition → Réussite","Salaire → Temps → Avantages → Repos"],0,"Elle rend tes exemples clairs et crédibles."],
+ ["« Votre principal défaut ? » : la bonne réponse :",["Un vrai défaut léger + ce que tu fais pour t'améliorer","« Je n'en ai pas »","« Je suis souvent en retard »"],0,"Ex : « Je suis un peu perfectionniste, j'apprends à prioriser. »"],
+ ["« Vos qualités ? » pour un poste de vendeuse :",["Sourire, écoute, dynamisme, sens du service, travail en équipe","Patience pour attendre la fin de journée","Discrétion totale, ne pas parler aux clients"],0,"Donne toujours un exemple pour chaque qualité."],
+ ["« Vendez-moi ce stylo / cette casquette » : la bonne méthode :",["Poser des questions sur le besoin avant d'argumenter","Réciter tout de suite les caractéristiques","Refuser l'exercice"],0,"Le recruteur teste la découverte du besoin, pas la récitation."],
+ ["« Vous êtes disponible le samedi ? » :",["Répondre honnêtement, et oui si possible : c'est le plus gros jour","Dire non sans explication","Répondre « on verra »"],0,"Le commerce, c'est samedis, soldes et fêtes."],
+ ["« Où vous voyez-vous dans 3 ans ? » :",["Évoluer dans la vente ou la marque (vendeuse expérimentée, responsable adjointe)","« Chez un concurrent »","« Aucune idée »"],0,"Montre de l'ambition liée à l'entreprise."],
+ ["« Une situation difficile avec un client ? » :",["Raconter avec STAR comment tu as calmé et réglé le problème","Dire que tu n'en as jamais eu","Critiquer le client"],0,"Montre calme, écoute et solution."],
+ ["À la fin, « Avez-vous des questions ? » :",["Oui : poser 1 ou 2 questions sur l'équipe, les objectifs, la formation","« Non, rien »","« Combien je gagne exactement ? » en premier"],0,"Ex : « Quels sont les objectifs de la boutique ? », « Comment se passe l'intégration ? »"],
+ ["Arriver à l'entretien :",["5 à 10 minutes en avance","Pile à l'heure en courant","15 minutes en retard"],0,"En boutique : évite les heures de rush, présente-toi poliment."],
+ ["Pendant l'entretien, le téléphone :",["En silencieux et rangé","Posé sur la table","Allumé, au cas où"],0,"Le savoir-être compte autant que les réponses."],
+ ["La posture en entretien :",["Sourire, regarder dans les yeux, dos droit, mains visibles","Bras croisés","Regarder son téléphone"],0,"Pour un poste de vente, l'attitude EST le test."],
+ ["Parler d'un ancien employeur :",["Toujours de façon positive ou neutre","Le critiquer","Raconter ses secrets"],0,"Critiquer = drapeau rouge pour le recruteur."],
+ ["Sans expérience en vente, tu mets en avant :",["Stages, jobs d'été, associations, sport en équipe, et ta motivation","Rien","Tes jeux vidéo"],0,"Le savoir-être s'apprend partout : sport, bénévolat, babysitting."],
+ ["« Que savez-vous de Gertrude ? » :",["Marque marseillaise de 2008, sportswear premium, boutiques + site + Instagram, conseil au cœur","« Rien, je découvre »","« C'est une marque de luxe italienne »"],0,"Cite 1 produit que tu aimes : la casquette, une doudoune…"],
+ ["« Vous connaissez les indicateurs de vente ? » :",["Panier moyen, taux de transformation, indice de vente, et comment les faire monter","« Non, c'est pour le manager »","« Le nombre de clients dans la rue »"],0,"Peu de candidats en parlent : gros plus."],
+ ["Après l'entretien :",["Envoyer un petit message de remerciement le jour même ou le lendemain","Relancer 5 fois par jour","Ne rien faire du tout"],0,"Court, poli, rappelle ta motivation."],
+ ["Pour le salaire d'un poste de vendeuse débutante :",["Se renseigner avant (souvent autour du SMIC + primes) et rester réaliste","Demander le double du SMIC","Ne jamais en parler"],0,"Les primes sont souvent liées aux objectifs de vente."],
+ ["Le test en boutique (mise en situation) :",["Accueillir un vrai client ou un faux client, avec sourire et découverte","Ranger le stock en silence","Refuser"],0,"Applique les étapes de la vente, comme dans le quiz."]
+];
+const u3=(c,...a)=>{const s=[c];for(const x of a)if(!s.includes(x)&&s.length<3)s.push(x);return sh(s)};
+const R2=n=>Math.round(n*100)/100;
+const KGEN=[
+ ()=>{const t=R(8,40),pm=R(45,180),ca=t*pm;return {q:`CA du jour : ${nf(ca,0)} € pour ${t} tickets. Panier moyen ?`,o:sh([nf(pm,0)+" €",nf(pm*2,0)+" €",nf(Math.round(pm/2),0)+" €"]),c:nf(pm,0)+" €",e:`PM = CA ÷ tickets = ${nf(ca,0)} ÷ ${t} = ${nf(pm,0)} €.`}},
+ ()=>{const v=pick([40,50,80,100,120,150,200,250]),p=pick([10,15,20,25,30,35,40]),t=v*p/100;return {q:`${v} visiteurs, ${t} tickets. Taux de transformation ?`,o:u3(p+" %",(p+10)+" %",Math.round(v/t)+" %",(p*2)+" %",(p+5)+" %"),c:p+" %",e:`TT = tickets ÷ visiteurs × 100 = ${t} ÷ ${v} × 100 = ${p} %.`}},
+ ()=>{const t=R(10,40),iv=pick([1.2,1.5,1.8,2,2.5]),a=Math.round(t*iv);const r=R2(a/t);return {q:`${a} articles vendus sur ${t} tickets. Indice de vente ?`,o:sh([nf(r),nf(R2(r+1)),nf(R2(t/a))]),c:nf(r),e:`IV = articles ÷ tickets = ${a} ÷ ${t} = ${nf(r)}.`}},
+ ()=>{const o=R(5,20)*1000,p=pick([80,90,95,105,110,120]),r=o*p/100;return {q:`Objectif : ${nf(o,0)} €. Réalisé : ${nf(r,0)} €. Taux d'atteinte ?`,o:sh([p+" %",(200-p)+" %",(p-100)+" %"]),c:p+" %",e:`${nf(r,0)} ÷ ${nf(o,0)} × 100 = ${p} %. ${p>=100?"Objectif atteint.":"Objectif pas encore atteint."}`}},
+ ()=>{const n1=R(5,30)*1000,e=pick([-20,-10,-5,5,10,15,20,25]),n=n1*(100+e)/100;return {q:`CA N−1 : ${nf(n1,0)} €. CA N : ${nf(n,0)} €. Évolution ?`,o:sh([(e>0?"+":"")+e+" %",(e>0?"−":"+")+Math.abs(e)+" %",(e>0?"+":"")+(e*2)+" %"]),c:(e>0?"+":"")+e+" %",e:`(${nf(n,0)} − ${nf(n1,0)}) ÷ ${nf(n1,0)} × 100 = ${(e>0?"+":"")+e} %.`}},
+ ()=>{const v=pick([100,150,200,250]),tt=pick([10,20,25,30]),pm=pick([60,80,90,100,120]),ca=v*tt/100*pm;return {q:`${v} visiteurs, TT ${tt} %, panier moyen ${pm} €. CA ?`,o:sh([nf(ca,0)+" €",nf(v*pm,0)+" €",nf(ca/2,0)+" €"]),c:nf(ca,0)+" €",e:`CA = visiteurs × TT × PM = ${v} × ${tt/100} × ${pm} = ${nf(ca,0)} €.`}},
+ ()=>{const pa=pick([15,20,25,30,40]),k=pick([2,2.5,3,3.5]),pv=pa*k;return {q:`Achat ${pa} € HT, vente ${nf(pv)} € TTC. Coefficient multiplicateur ?`,o:sh([nf(k),nf(k+1),nf(R2(1/k))]),c:nf(k),e:`Coefficient = PV TTC ÷ PA HT = ${nf(pv)} ÷ ${pa} = ${nf(k)}.`}},
+ ()=>{const ht=pick([50,75,100,125,150,200]),ttc=ht*1.2;return {q:`Une doudoune vaut ${nf(ht,0)} € HT. Prix TTC (TVA 20 %) ?`,o:u3(nf(ttc,0)+" €",nf(ht+20,0)+" €",nf(ht*0.8,0)+" €",nf(ht*1.1,0)+" €"),c:nf(ttc,0)+" €",e:`TTC = HT × 1,2 = ${nf(ttc,0)} €.`}},
+ ()=>{const p=R(3,12)*10,d=R(1,Math.floor(p/10)-1)*5;const nps=p-d;return {q:`Questionnaire : ${p} % de promoteurs, ${d} % de détracteurs. NPS ?`,o:sh([String(nps),String(p+d),String(p)]),c:String(nps),e:`NPS = ${p} − ${d} = ${nps}.`}}
+];
+
+const S={
+ gt:{n:"Gertrude, la marque",w:"Histoire, produits, boutique, concurrents",bank:GT,g:0},
+ kpi:{n:"KPI et chiffres",w:"Panier moyen, TT, IV, objectif, marge",bank:KPI,gen:KGEN,g:4},
+ vte:{n:"Techniques de vente",w:"Étapes, SONCAS, CAP, objections",bank:VTE,g:0},
+ cli:{n:"Relation client",w:"Fidélisation, réclamation, omnicanal",bank:CLI,g:0},
+ mag:{n:"Boutique et merchandising",w:"Vitrine, réassort, caisse, stock",bank:MAG,g:0},
+ ent:{n:"L'entretien",w:"Questions pièges et meilleures réponses",bank:ENT,g:0}
+};
+let st={wins:{},miss:{}};
+try{const s=JSON.parse(localStorage.getItem("qggt")||"null");if(s&&s.wins&&s.miss)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem("qggt",JSON.stringify(st))}catch(e){}};
+const decks={},gdecks={};
+const fromB=(k,i)=>{const x=S[k].bank[i];return {s:k,i,q:x[0],o:sh(x[1]),c:x[1][x[2]],e:x[3]}};
+const pickB=k=>{if(!decks[k]||!decks[k].length)decks[k]=sh(S[k].bank.map((_,j)=>j));return fromB(k,decks[k].pop())};
+const pickG=k=>{if(!gdecks[k]||!gdecks[k].length)gdecks[k]=sh(S[k].gen.map((_,j)=>j));const g=S[k].gen[gdecks[k].pop()]();return {s:k,q:g.q,o:g.o,c:g.c,e:g.e}};
+const keys=Object.keys(S);
+const missList=()=>Object.keys(st.miss).filter(id=>S[id.split(":")[0]]);
+const draw=m=>{
+ if(m==="run")return draw(runSub());
+ if(m==="err")return sh(missList()).slice(0,10).map(id=>{const [k,i]=id.split(":");return fromB(k,+i)});
+ if(m==="mix")return Array.from({length:10},()=>{const k=pick(keys);return S[k].gen&&Math.random()<.3?pickG(k):pickB(k)});
+ const out=[];for(let i=0;i<S[m].g;i++)out.push(pickG(m));while(out.length<10)out.push(pickB(m));return sh(out);
+};
+let runCycle=[],runIdx=0;const runSub=()=>{if(!runCycle.length)runCycle=sh(keys);return runCycle[runIdx%runCycle.length]};
+let mode="run",queue=[],total=10,errs=0,serie=1,timer=null,cur=null;
+let runK=null;const label=m=>m==="run"?"Marathon · "+S[runK||runSub()].n:m==="mix"?"Mélange entretien":m==="err"?"Mes erreurs":S[m].n;
+const subs=()=>{const n=missList().length;$("#subs").innerHTML=`<button type="button" class="sub wide run ${mode==="run"?"on":""}" data-m="run"><span><b>Marathon : tout, à l'infini</b>10 questions d'un thème, puis le suivant, les 6 thèmes à tour de rôle</span><i>${st.wins.run||0} série${(st.wins.run||0)>1?"s":""}</i></button>`+keys.map(k=>`<button type="button" class="sub ${mode===k?"on":""}" data-m="${k}"><b>${esc(S[k].n)}</b><span>${esc(S[k].w)} · ${S[k].bank.length}${S[k].gen?" questions + calculs":" questions"}</span><i>${st.wins[k]||0} série${(st.wins[k]||0)>1?"s":""} validée${(st.wins[k]||0)>1?"s":""}</i></button>`).join("")+`<button type="button" class="sub wide ${mode==="mix"?"on":""}" data-m="mix"><span><b>Mélange</b>Les 6 thèmes au hasard</span><i>${st.wins.mix||0} validée${(st.wins.mix||0)>1?"s":""}</i></button><button type="button" class="sub wide ${mode==="err"?"on":""}" data-m="err"><span><b>Mes erreurs</b>Seulement les questions que tu as déjà ratées</span><i>${n} à revoir</i></button>`};
+const head=()=>{const d=total-queue.length;$("#qname").textContent=label(mode);$("#qbest").textContent=`Série ${serie} · ${errs} erreur${errs>1?"s":""}`;$("#qnum").textContent=`${d} / ${total} justes`;$("#qfill").style.width=(total?d/total*100:0)+"%"};
+const start=m=>{clearInterval(timer);mode=m;serie=1;if(m==="run"){runCycle=sh(keys);runIdx=0}newSerie()};
+const newSerie=()=>{clearInterval(timer);runK=mode==="run"?runSub():null;queue=draw(mode);total=queue.length;errs=0;subs();
+ if(!queue.length){head();$("#qbox").className="qz end";$("#qbox").innerHTML=`<b>Aucune erreur à revoir</b><p>Fais des séries : chaque question ratée arrive ici.</p>`;return}
+ showQ()};
+const showQ=()=>{head();if(!queue.length)return endSerie();cur=queue[0];$("#qbox").className="qz";$("#qbox").innerHTML=`<div class="tagq">${esc(S[cur.s].n)}</div><p>${esc(cur.q)}</p><div class="opts">${cur.o.map(o=>`<button type="button" class="opt">${esc(o)}</button>`).join("")}</div><div class="expl">${esc(cur.e)}</div><button type="button" class="btn" id="nx" hidden>Question suivante</button>`};
+const endSerie=()=>{if(mode==="run"){const k=runSub();st.wins[k]=(st.wins[k]||0)+1;runIdx++;if(runIdx%runCycle.length===0){const l=runCycle[runCycle.length-1];do runCycle=sh(keys);while(keys.length>1&&runCycle[0]===l)}}st.wins[mode]=(st.wins[mode]||0)+1;save();subs();head();
+ const left=missList().length;let n=6;
+ $("#qbox").className="qz end";
+ $("#qbox").innerHTML=`<b>Série ${serie} validée</b>${mode==="run"?`<p>Prochain thème : <strong>${esc(S[runSub()].n)}</strong></p>`:""}<p>${errs?errs+" erreur"+(errs>1?"s":"")+" corrigée"+(errs>1?"s":"")+". La prochaine, vise zéro.":"Zéro erreur du premier coup."}</p>${mode==="err"?`<p>${left} erreur${left>1?"s":""} encore à revoir.</p>`:""}<p>Nouvelle série dans <span id="cd">${n}</span> s</p><button type="button" class="btn" id="go">Lancer maintenant</button> <button type="button" class="btn ghost" id="stop">Pause</button>`;
+ timer=setInterval(()=>{n--;const c=$("#cd");if(c)c.textContent=n;if(n<=0){serie++;newSerie()}},1000)};
+$("#subs").addEventListener("click",e=>{const b=e.target.closest(".sub");if(b){start(b.dataset.m);if(innerWidth<900)$("#quiz").scrollIntoView()}});
+$("#qbox").addEventListener("click",e=>{
+ if(e.target.id==="go"){serie++;newSerie();return}
+ if(e.target.id==="stop"){clearInterval(timer);e.target.closest(".end").querySelector("p:last-of-type").textContent="En pause.";return}
+ if(e.target.id==="nx"){showQ();return}
+ const b=e.target.closest(".opt");if(!b||$("#qbox").classList.contains("done"))return;
+ $("#qbox").classList.add("done");
+ const ok=b.textContent===cur.c;
+ $("#qbox").querySelectorAll(".opt").forEach(x=>{if(x.textContent===cur.c)x.classList.add("good")});
+ queue.shift();
+ const id=cur.i!==undefined?cur.s+":"+cur.i:null;
+ if(!ok){b.classList.add("bad");errs++;if(id)st.miss[id]=1;cur.o=sh(cur.o);queue.push(cur)}
+ else if(mode==="err"&&id&&!queue.includes(cur)){delete st.miss[id]}
+ save();head();const nx=$("#nx");nx.hidden=false;nx.textContent=ok?"Question suivante":"Compris, suivante (elle reviendra)";nx.focus();
+});
+const DAYS=[
+ ["J−3","",[["1","Marathon : 6 séries (1 par thème)"],["2","Va voir la boutique, le site et l'Instagram"],["3","Note 2 produits que tu aimes et pourquoi"]]],
+ ["J−2","",[["1","KPI et chiffres : 3 séries"],["2","Techniques de vente : 2 séries"],["3","Écris ta présentation de 1 min 30"]]],
+ ["La veille","",[["1","L'entretien : 3 séries"],["2","Mes erreurs jusqu'à 0"],["3","Présentation à voix haute, 3 fois, prépare ta tenue"]]],
+ ["Jour J","ex",[["Matin","1 série Mélange pour te chauffer"],["−10 min","Sur place en avance, téléphone en silencieux"],["Après","Petit message de remerciement"]]]
+];
+$("#days").innerHTML=DAYS.map(d=>`<div class="day ${d[1]}"><h3>${esc(d[0])}</h3>${d[2].map(s=>`<div class="slot ${s[2]?"exam":""}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>`).join("");
+start("run");
+
+}
+</script></body></html>
